@@ -147,26 +147,45 @@ export function WordBand() {
 /* ───────── Testimonials: three columns scrolling up and down ───────── */
 export function Testimonials() {
   const cols = [0, 1, 2].map((c) => testimonials.filter((_, i) => i % 3 === c))
+  const [all, setAll] = useState(false)
   return (
     <section className="section" id="reviews">
       <div className="wrap">
         <SectionHead eyebrow="In their words" title="48,000 reviews, *one* refrain" text="“It just looks like my skin, only better.” A few favourites from the community.">
           <div className="score"><b>4.9</b><span>★★★★★<small>Average across all products</small></span></div>
         </SectionHead>
-        <div className="tcols">
-          {cols.map((col, c) => (
-            <div key={c} className={`tcol ${c === 1 ? 'down' : ''}`} style={{ ['--d' as string]: `${38 + c * 6}s` }}>
-              <div className="tcol-track">
-                {[...col, ...col, ...col].map((t, i) => (
-                  <figure key={i} className="tcard">
-                    <span className="stars-txt">★★★★★</span>
-                    <blockquote>“{t.text}”</blockquote>
-                    <figcaption><b>{t.name}</b><small>{t.where} · {t.product}</small></figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
-          ))}
+        <AnimatePresence mode="wait" initial={false}>
+          {all ? (
+            // every review, laid out still so it can be read at leisure
+            <motion.div key="all" className="treviews-all" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.6, ease: EASE }}>
+              {testimonials.map((t, i) => (
+                <motion.figure key={t.name} className="tcard" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: i * 0.05 }}>
+                  <span className="stars-txt">★★★★★</span>
+                  <blockquote>“{t.text}”</blockquote>
+                  <figcaption><b>{t.name}</b><small>{t.where} · {t.product}</small></figcaption>
+                </motion.figure>
+              ))}
+            </motion.div>
+          ) : (
+            <motion.div key="cols" className="tcols" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
+              {cols.map((col, c) => (
+                <div key={c} className={`tcol ${c === 1 ? 'down' : ''}`} style={{ ['--d' as string]: `${38 + c * 6}s` }}>
+                  <div className="tcol-track">
+                    {[...col, ...col, ...col].map((t, i) => (
+                      <figure key={i} className="tcard">
+                        <span className="stars-txt">★★★★★</span>
+                        <blockquote>“{t.text}”</blockquote>
+                        <figcaption><b>{t.name}</b><small>{t.where} · {t.product}</small></figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+        <div className="center-cta reviews-cta">
+          <Btn variant="light" onClick={() => setAll((v) => !v)}>{all ? 'Show fewer reviews' : 'View all reviews'}</Btn>
         </div>
       </div>
     </section>

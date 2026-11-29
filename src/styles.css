@@ -1091,3 +1091,58 @@ small, .small, .rating, .footnote, .muted, .crumbs, .tcard small, .artist-role, 
 .journey-replay { font-size: var(--fs-label) !important; }
 /* hero headline lines are <p> elements: keep them at the headline size, not body size */
 .hero-title .hero-line, .hero-title .split-slide, .hero-title .split-line { font-size: inherit !important; line-height: inherit !important; }
+
+/* ═════════════════ Visibility refinements (requested) ═════════════════ */
+/* 1 · top menu links */
+.nav-links { gap: 32px; }
+.nav-links button { font-size: 15px !important; font-weight: 400 !important; color: var(--ink); }
+
+/* 2 · philosophy: larger statement (wraps to five lines) and a clearer label */
+#manifesto .eyebrow { font-size: 14px !important; font-weight: 500 !important; }
+.manifesto { max-width: 960px; }
+.manifesto-text { font-size: clamp(24px, 2.6vw, 37px) !important; line-height: 1.35 !important; }
+
+/* 3 · running perks strip */
+.marquee { padding: 20px 0; }
+.marquee span { font-size: 17px !important; font-weight: 400 !important; color: var(--maroon); gap: 30px; padding-right: 30px; }
+.marquee i { font-size: 14px !important; }
+
+/* 4 · bestseller filters (and the matching shop filters) */
+.tabs button { font-size: 15px !important; padding: 11px 22px; }
+.tabs button:not(.on) { color: var(--ink); }
+
+/* 5 · "View all products" and other centred calls to action */
+.center-cta .btn { font-size: 15px !important; height: 56px; padding: 0 32px; }
+
+/* 6 · journey: the active chapter is clearly bold */
+.journey-steps li.current .eyebrow { font-size: 13px !important; font-weight: 600 !important; color: var(--orange); }
+.journey-steps li.current h3 { font-weight: 500 !important; }
+.journey-steps li.current .journey-dot { width: 15px; height: 15px; left: -47px; }
+.journey-numeral { font-weight: 500 !important; color: #fff !important; }
+.journey-caption span { font-weight: 600 !important; }
+
+/* 7 · artists: roles and cities readable at a glance */
+.artist-role { font-size: 16px !important; color: #5f414b; }
+.artist-city { font-size: 15px !important; color: var(--maroon); font-weight: 400 !important; }
+
+/* 8 · testimonials: "view all" grid */
+.reviews-cta { margin-top: 36px; }
+.treviews-all { columns: 3 300px; column-gap: 16px; }
+.treviews-all .tcard { break-inside: avoid; margin-bottom: 16px; }
+
+/* 9 · membership plans */
+.plan h3 { font-size: clamp(24px, 2vw, 30px) !important; font-weight: 400 !important; }
+.plan .muted { font-size: 16px !important; }
+.plan-price { font-size: clamp(38px, 3.4vw, 50px) !important; font-weight: 400 !important; }
+.plan-price small { font-size: 15px !important; }
+.plan-billed { font-size: 14px !important; }
+.plan li { font-size: 16px !important; color: var(--ink); }
+.plan.featured li { color: #fbeee8; }
+.plan-flag { font-size: 12px !important; font-weight: 500 !important; }
+.plan .btn { font-size: 14px !important; }
+.toggle button { font-size: 15px !important; }
+
+@media (max-width: 860px) {
+  .treviews-all { columns: 1; }
+  .artist-role { font-size: 14px !important; }
+}
