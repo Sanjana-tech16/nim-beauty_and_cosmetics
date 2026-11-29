@@ -1050,3 +1050,44 @@ svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-wi
   .marquee-track, .tcol-track { animation: none !important; }
   .petals { display: none; }
 }
+
+/* ═════════════════ Uniform typography (trial) ═════════════════
+   One family (Jost), light weights, no italics, no wide letter-spacing, one size scale.
+   This whole block overrides the earlier type styles — delete it to return to the previous look. */
+:root {
+  --serif: 'Jost Variable', 'Jost', system-ui, sans-serif;
+  --fs-hero: clamp(40px, 5.6vw, 80px);
+  --fs-page: clamp(36px, 4.4vw, 62px);
+  --fs-h2: clamp(30px, 3.2vw, 46px);
+  --fs-quote: clamp(21px, 2vw, 30px);
+  --fs-h3: clamp(18px, 1.45vw, 22px);
+  --fs-body: clamp(15px, 1vw, 16px);
+  --fs-small: 13px;
+  --fs-label: 12px;
+}
+/* one family, upright, normal spacing, no all-caps — everywhere */
+body, body *:not(svg):not(svg *) { font-family: var(--sans) !important; font-style: normal !important; letter-spacing: normal !important; text-transform: none !important; }
+em, i, .split-word.em, .split-slide.em { font-style: normal !important; }
+/* the logo keeps its brand spacing */
+.logo, .preloader-brand, .route-brand { letter-spacing: 0.24em !important; font-weight: 300 !important; }
+
+/* weights: light for text, regular for interactive labels */
+body, p, li, h1, h2, h3, blockquote, .display, .display-xl, .display-sm, .hero-title, .manifesto-text, .split-char, .split-slide { font-weight: 300 !important; }
+.btn, .tabs button, .nav-links button, .eyebrow, .badge, .pill, .cat-count, .text-link, .toggle button, .ptabs-head button, .pcard-actions button, .studio-open, .journey-caption, .faq button, .price-lg, .pcard-price, .plan-flag, .route-label { font-weight: 400 !important; }
+
+/* size scale */
+.hero-title { font-size: var(--fs-hero) !important; line-height: 1.05 !important; }
+.display-xl, .pdp-info .display { font-size: var(--fs-page) !important; line-height: 1.08 !important; }
+.display { font-size: var(--fs-h2) !important; line-height: 1.12 !important; }
+.display-sm, .manifesto-text, .tcard blockquote, .artist h3, .studio-full-info h3, .band-track span, .journey-numeral, .plan-price, .score b, .hero-trust b, .hero-stat b, .search-bar input, .drawer-head h3, .card-visual span { font-size: var(--fs-quote) !important; line-height: 1.3 !important; }
+.studio-full-info h3 { font-size: var(--fs-page) !important; }
+.band-track span { font-size: var(--fs-h2) !important; }
+.pcard-name, .cat-meta h3, .ritual-body h3, .ritual-top, .journey-steps h3, .studio-label b, .why-card h3, .plan h3, .line a, .line > div > b, .search-results b, .faq button, .quick-info .display-sm, .journey-caption, .footer .display-sm, .orbit-core, .cert-badge b, .price-lg { font-size: var(--fs-h3) !important; line-height: 1.3 !important; }
+body, p, li, .lede, .hero-lede, .hero-foot p, .journey-steps p:not(.eyebrow), .faq p, .ptabs-body, .pcard-price, .field input, .signup-form input, .option span, .row, .footer-col a, .footer-contact a, .faq-contact span, .bubble, .cat-meta p, .ritual-body p, .ritual-body li { font-size: var(--fs-body) !important; }
+small, .small, .rating, .footnote, .muted, .crumbs, .tcard small, .artist-role, .artist-city, .studio-label small, .hero-trust, .hero-trust span, .stars-txt, .plan li, .assure, .sum-line, .marquee span, .tags span, .bars div, .float-badge, .zoom-hint, .shades p, .footer-bottom, .signup-hint { font-size: var(--fs-small) !important; }
+.eyebrow, .btn, .tabs button, .nav-links button, .badge, .pill, .cat-count, .cat-n, .text-link, .toggle button, .ptabs-head button, .pcard-actions button, .pcard-kind, .studio-open, .studio-n, .artist-n, .plan-flag, .sort, .sort select, .rail span, .route-label, .preloader-tag, .preloader-count, .divider, .journey-caption span, .hero-card-body small, .faq-contact small, .footer-contact span, .socials, .steps button, .scroll-cue text, .cat-seal text, .mobile-menu small { font-size: var(--fs-label) !important; }
+.mobile-menu button { font-size: var(--fs-h2) !important; }
+.tcard figcaption b, .float-badge b { font-size: var(--fs-body) !important; font-weight: 400 !important; }
+.journey-replay { font-size: var(--fs-label) !important; }
+/* hero headline lines are <p> elements: keep them at the headline size, not body size */
+.hero-title .hero-line, .hero-title .split-slide, .hero-title .split-line { font-size: inherit !important; line-height: inherit !important; }
