@@ -116,7 +116,7 @@ export function BookingPanel() {
           <motion.div className="book" role="dialog" aria-label="Book a consultation" onClick={(e) => e.stopPropagation()} initial={{ y: 80, opacity: 0, scale: 0.97 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 60, opacity: 0 }} transition={{ duration: 0.8, ease: EASE }}>
             <aside className="book-side">
               <AnimatePresence mode="wait">
-                <motion.img key={st?.img ?? 'f-session'} src={img(st?.img ?? 'f-session')} alt="" initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8, ease: EASE }} />
+                <motion.img key={st?.img ?? 'f-facial'} src={img(st?.img ?? 'f-facial')} alt="" initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8, ease: EASE }} />
               </AnimatePresence>
               <div className="book-side-info">
                 <p>Book a consultation</p>
@@ -236,7 +236,7 @@ export function BookBand() {
     <section className="book-band-wrap" id="book">
       <div className="wrap">
         <motion.div className="book-band" initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -15% 0px' }} transition={{ duration: 1, ease: EASE }}>
-          <div className="book-band-img"><img src={img('f-session')} alt="A LUMÈ artist applying blush during a consultation" loading="lazy" /></div>
+          <div className="book-band-img"><img src={img('f-facial')} alt="A facial treatment in a LUMÈ studio" loading="lazy" /></div>
           <div className="book-band-body">
             <p className="book-band-kicker">In-studio · By appointment</p>
             <h2>Book a consultation</h2>
