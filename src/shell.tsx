@@ -350,7 +350,7 @@ export function Page({ children }: { children: React.ReactNode }) {
 
 /* ───────── Route curtain: maroon panel sweeps up, shows the destination, then lifts away ───────── */
 export const CURTAIN_COVER = 0.6
-const CURTAIN_TOTAL = 1.55
+const CURTAIN_TOTAL = 1.8 // includes a short hold so the destination name can be read
 const routeLabel = (path: string) => {
   if (path === '/') return 'Home'
   if (path.startsWith('/shop')) return 'The Collection'
@@ -393,10 +393,10 @@ export function RouteCurtain() {
           aria-hidden
           initial={{ y: '105%' }}
           animate={{ y: ['105%', '0%', '0%', '-105%'] }}
-          transition={{ duration: CURTAIN_TOTAL, times: [0, cover, cover + 0.12, 1], ease: [[0.76, 0, 0.24, 1], 'linear', [0.76, 0, 0.24, 1]] }}
+          transition={{ duration: CURTAIN_TOTAL, times: [0, cover, cover + 0.2, 1], ease: [[0.76, 0, 0.24, 1], 'linear', [0.76, 0, 0.24, 1]] }}
           onAnimationComplete={() => setRun(null)}
         >
-          <motion.div className="route-curtain-inner" initial={{ opacity: 0, y: 24 }} animate={{ opacity: [0, 1, 1, 0], y: [24, 0, 0, -24] }} transition={{ duration: CURTAIN_TOTAL, times: [0.2, cover, cover + 0.14, 0.82] }}>
+          <motion.div className="route-curtain-inner" initial={{ opacity: 0, y: 24 }} animate={{ opacity: [0, 1, 1, 0], y: [24, 0, 0, -24] }} transition={{ duration: CURTAIN_TOTAL, times: [0.1, cover - 0.06, cover + 0.24, 0.86] }}>
             <span className="route-brand">{BRAND}</span>
             <i />
             <span className="route-label">{run.label}</span>
