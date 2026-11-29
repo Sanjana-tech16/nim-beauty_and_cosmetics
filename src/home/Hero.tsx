@@ -49,9 +49,6 @@ export function Hero({ ready }: { ready: boolean }) {
       <motion.div className="hero-copy" style={{ y: textY, opacity: fade }}>
         {ready && (
           <>
-            <motion.p className="eyebrow hero-eyebrow" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: EASE, delay: 0.2 }}>
-              <i /> Spring/Summer 2026 · The Bloom Edit
-            </motion.p>
             <h1 className="hero-title">
               <Split as="p" text="Beauty that" className="hero-line" delay={0.3} mode="words" />
               <Split as="p" text="becomes your" className="hero-line" delay={0.45} mode="words" />
