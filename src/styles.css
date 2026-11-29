@@ -1175,3 +1175,24 @@ small, .small, .rating, .footnote, .muted, .crumbs, .tcard small, .artist-role, 
 
 /* hero buttons: a touch larger */
 .hero-ctas .btn { font-size: 14px !important; height: 54px; padding: 0 28px; }
+
+/* ═════════════════ Newsletter & footer: larger, clearer, uniform ═════════════════ */
+/* LUMÈ Letter */
+#join .eyebrow { font-size: 14px !important; font-weight: 500 !important; }
+.signup-body .lede { font-size: 17px !important; color: #6e4b55; }
+.signup-form input { font-size: 16px !important; }
+.signup-form .btn { font-size: 14px !important; }
+.signup-hint { font-size: 14px !important; color: #7a5a64; }
+.signup-ok { font-size: 17px !important; }
+
+/* Footer: one size for links and contact, clear headings */
+.footer .display-sm { font-size: clamp(24px, 2.2vw, 30px) !important; font-weight: 400 !important; }
+.footer .muted { font-size: 16px !important; color: rgba(246, 226, 218, 0.82); }
+.footer .eyebrow { font-size: 15px !important; font-weight: 500 !important; margin-bottom: 8px; }
+.footer-col { gap: 12px; }
+.footer-col a { font-size: 16px !important; opacity: 0.9; }
+.footer-contact a { font-size: 16px !important; }
+.footer-contact span { font-size: 13px !important; width: 52px; }
+.socials { font-size: 14px !important; gap: 24px; }
+.socials a { color: #fff3ec; }
+.footer-bottom { font-size: 14px !important; opacity: 0.8; }
