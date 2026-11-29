@@ -1172,3 +1172,6 @@ small, .small, .rating, .footnote, .muted, .crumbs, .tcard small, .artist-role, 
 /* running word band above the reviews: a touch smaller */
 .band-track span { font-size: clamp(24px, 2.4vw, 34px) !important; line-height: 1.35 !important; }
 .band { padding: clamp(18px, 2.2vw, 34px) 0; }
+
+/* hero buttons: a touch larger */
+.hero-ctas .btn { font-size: 14px !important; height: 54px; padding: 0 28px; }
