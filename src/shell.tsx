@@ -358,6 +358,38 @@ const routeLabel = (path: string) => {
   if (path.startsWith('/product/')) return getProduct(path.split('/')[2])?.name ?? 'The Collection'
   return BRAND
 }
+/* Sparkle burst: a ring of gold four-point stars bursts out from the logo and twinkles away.
+   Positions are randomised per curtain run (seeded by its key) so each transition feels fresh. */
+const SPARK = 'M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z'
+function SparkleBurst({ seed, delay }: { seed: number; delay: number }) {
+  const sparks = useMemo(() => {
+    let s = seed % 2147483647 || 1
+    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647
+    return Array.from({ length: 26 }, (_, i) => {
+      const a = (i / 26) * Math.PI * 2 + rnd() * 0.4
+      const d = 0.75 + rnd() * 0.75 // distance, as a multiple of the logo's half-width
+      return { x: Math.cos(a) * d, y: Math.sin(a) * d * 0.62, size: 7 + rnd() * 13, rot: rnd() * 180 - 90, dl: delay + rnd() * 0.22, gold: rnd() > 0.35, dur: 0.85 + rnd() * 0.45 }
+    })
+  }, [seed, delay])
+  return (
+    <span className="route-burst" aria-hidden>
+      {sparks.map((p, i) => (
+        <motion.svg
+          key={i}
+          viewBox="0 0 24 24"
+          className={p.gold ? 'gold' : 'cream'}
+          style={{ width: p.size, height: p.size }}
+          initial={{ opacity: 0, scale: 0, x: '-50%', y: '-50%', left: '50%', top: '50%', rotate: 0 }}
+          animate={{ opacity: [0, 1, 1, 0], scale: [0, 1.15, 0.9, 0], left: `${50 + p.x * 50}%`, top: `${50 + p.y * 100}%`, rotate: p.rot }}
+          transition={{ duration: p.dur, delay: p.dl, ease: EASE, times: [0, 0.25, 0.65, 1] }}
+        >
+          <path d={SPARK} />
+        </motion.svg>
+      ))}
+    </span>
+  )
+}
+
 /* in-page jumps (e.g. "Find your ritual") ask the curtain to play, then act once the screen is covered */
 const curtainBus = new EventTarget()
 export function playCurtain(label: string, onCovered: () => void) {
@@ -397,7 +429,10 @@ export function RouteCurtain() {
           onAnimationComplete={() => setRun(null)}
         >
           <motion.div className="route-curtain-inner" initial={{ opacity: 0, y: 24 }} animate={{ opacity: [0, 1, 1, 0], y: [24, 0, 0, -24] }} transition={{ duration: CURTAIN_TOTAL, times: [0.1, cover - 0.06, cover + 0.24, 0.86] }}>
-            <span className="route-brand">{BRAND}</span>
+            <span className="route-brand-wrap">
+              <span className="route-brand">{BRAND}</span>
+              <SparkleBurst seed={run.key} delay={CURTAIN_COVER * 0.9} />
+            </span>
             <i />
             <span className="route-label">{run.label}</span>
           </motion.div>
