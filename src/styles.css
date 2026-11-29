@@ -1294,3 +1294,31 @@ small, .small, .rating, .footnote, .muted, .crumbs, .tcard small, .artist-role, 
 .book-hours { display: block; margin-top: 4px; font-size: 13px !important; font-weight: 500 !important; color: var(--maroon); }
 .book-card img { height: 92px; }
 .book-card span { padding: 10px 14px 12px; }
+
+/* booking: month calendar + times side by side */
+.book-when { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 22px; align-items: start; }
+.cal { background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: 16px 16px 12px; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.cal-head b { font-size: 17px !important; font-weight: 500 !important; color: var(--ink); }
+.cal-head button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); font-size: 20px; line-height: 1; color: var(--maroon); display: grid; place-items: center; transition: background 0.3s; }
+.cal-head button:hover:not(:disabled) { background: var(--blush); }
+.cal-head button:disabled { opacity: 0.3; cursor: default; }
+.cal-week, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-week span { text-align: center; font-size: 12px !important; color: var(--muted); padding: 4px 0; }
+.cal-grid button { aspect-ratio: 1; border-radius: 50%; font-size: 15px !important; color: var(--ink); transition: background 0.25s, color 0.25s; }
+.cal-grid button:hover:not(:disabled) { background: var(--blush); }
+.cal-grid button:disabled { color: rgba(90, 30, 51, 0.25); cursor: not-allowed; }
+.cal-grid button.today { box-shadow: inset 0 0 0 1px var(--gold); }
+.cal-grid button.on { background: var(--maroon); color: #fff; font-weight: 500 !important; }
+.cal-note { margin: 10px 0 0; font-size: 12px !important; color: var(--muted); text-align: center; }
+.book-times { margin-top: 0; }
+.book-times-empty { margin: 8px 0 0 !important; color: var(--muted) !important; font-weight: 300 !important; }
+.book-times div div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.book-times button { width: 100%; }
+@media (max-width: 860px) {
+  .book-when { grid-template-columns: 1fr; gap: 16px; }
+  .book-times div div { grid-template-columns: repeat(3, 1fr); }
+}
+.book-times button { white-space: nowrap; }
+.book-times-legend { margin: 10px 0 0 !important; font-size: 12px !important; color: var(--muted) !important; font-weight: 300 !important; }
+.book-times p.book-times-legend { font-size: 12px !important; color: var(--muted) !important; font-weight: 300 !important; }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+﻿import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { CONTACT, img, studios } from './data'
 import { useStore } from './store'
@@ -21,15 +21,56 @@ const TIMES = ['09:00', '10:30', '12:00', '14:00', '15:30', '17:00', '18:30', '2
 export const BOOK_HOURS = 'Mon – Fri (9.00 am to 9.00 pm)'
 const STEPS = ['Studio', 'Service', 'Date & time', 'Your details']
 
-// next 14 open days (consultations run Monday to Friday); a few slots are "taken" so the calendar feels real
-const upcomingDays = () => {
-  const out: Date[] = []
-  const d = new Date(); d.setHours(0, 0, 0, 0)
-  while (out.length < 14) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) out.push(new Date(d)) }
-  return out
-}
+// a few slots are "taken" so the calendar feels real
 const taken = (day: Date, t: string) => (day.getDate() * 7 + t.charCodeAt(1) + t.charCodeAt(3)) % 5 === 0
+// "14:00" → "2:00 pm"
+const fmt12 = (t: string) => { const [h, m] = t.split(':').map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}` }
 const fmtDay = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
+const sameDay = (a: Date, b: Date) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate()
+const MAX_MONTHS_AHEAD = 3
+
+/* Month-view date picker: bookable from tomorrow, Monday–Friday, up to three months ahead. */
+function Calendar({ value, onChange }: { value: Date | null; onChange: (d: Date) => void }) {
+  const today = useMemo(() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d }, [])
+  const last = useMemo(() => new Date(today.getFullYear(), today.getMonth() + MAX_MONTHS_AHEAD, today.getDate()), [today])
+  const [view, setView] = useState(() => new Date((value ?? today).getFullYear(), (value ?? today).getMonth(), 1))
+  const [dir, setDir] = useState(1)
+  const firstMonth = new Date(today.getFullYear(), today.getMonth(), 1)
+  const canPrev = view > firstMonth
+  const canNext = new Date(view.getFullYear(), view.getMonth() + 1, 1) <= last
+  const shift = (n: number) => { setDir(n); setView((v) => new Date(v.getFullYear(), v.getMonth() + n, 1)) }
+  // grid starts on Monday
+  const lead = (view.getDay() + 6) % 7
+  const daysIn = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate()
+  const cells = [...Array(lead).fill(null), ...Array.from({ length: daysIn }, (_, i) => new Date(view.getFullYear(), view.getMonth(), i + 1))]
+  const open = (d: Date) => d > today && d <= last && d.getDay() !== 0 && d.getDay() !== 6
+  return (
+    <div className="cal">
+      <div className="cal-head">
+        <button type="button" onClick={() => shift(-1)} disabled={!canPrev} aria-label="Previous month">‹</button>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.b key={view.toISOString()} initial={{ opacity: 0, y: dir * 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: dir * -8 }} transition={{ duration: 0.25 }}>
+            {view.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
+          </motion.b>
+        </AnimatePresence>
+        <button type="button" onClick={() => shift(1)} disabled={!canNext} aria-label="Next month">›</button>
+      </div>
+      <div className="cal-week">{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((w) => <span key={w}>{w}</span>)}</div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div key={view.toISOString()} className="cal-grid" initial={{ opacity: 0, x: dir * 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * -24 }} transition={{ duration: 0.3, ease: EASE }}>
+          {cells.map((d, i) => d === null ? <span key={i} /> : (
+            <button
+              type="button" key={i} disabled={!open(d)} onClick={() => onChange(d)}
+              className={`${value && sameDay(value, d) ? 'on' : ''} ${sameDay(d, today) ? 'today' : ''}`}
+              aria-label={fmtDay(d)} aria-pressed={!!value && sameDay(value, d)}
+            >{d.getDate()}</button>
+          ))}
+        </motion.div>
+      </AnimatePresence>
+      <p className="cal-note">Studios take appointments Monday to Friday, 9.00 am to 9.00 pm.</p>
+    </div>
+  )
+}
 
 export function BookingPanel() {
   const { booking, setBooking } = useStore()
@@ -38,12 +79,11 @@ export function BookingPanel() {
   const [dir, setDir] = useState(1)
   const [studio, setStudio] = useState<string>('')
   const [service, setService] = useState<string>('')
-  const [day, setDay] = useState<number | null>(null)
+  const [day, setDay] = useState<Date | null>(null)
   const [time, setTime] = useState<string>('')
   const [ref, setRef] = useState<string | null>(null)
   const [name, setName] = useState('')
   const form = useRef<HTMLFormElement>(null)
-  const days = useMemo(upcomingDays, [open])
 
   // reset each time the panel opens; jump past the studio step if one was pre-selected
   useEffect(() => {
@@ -57,7 +97,7 @@ export function BookingPanel() {
     return () => window.removeEventListener('keydown', k)
   }, [setBooking])
 
-  const can = [!!studio, !!service, day !== null && !!time, true][step]
+  const can = [!!studio, !!service, !!day && !!time, true][step]
   const go = (n: number) => { setDir(n > step ? 1 : -1); setStep(n) }
   const next = (e?: FormEvent) => {
     e?.preventDefault()
@@ -84,7 +124,7 @@ export function BookingPanel() {
                 <ul>
                   {st && <li>{st.area} · {BOOK_HOURS}</li>}
                   {svc && <li>{svc.name} · {svc.time}</li>}
-                  {day !== null && <li>{fmtDay(days[day])}{time && ` · ${time}`}</li>}
+                  {day && <li>{fmtDay(day)}{time && ` · ${fmt12(time)}`}</li>}
                 </ul>
               </div>
             </aside>
@@ -95,7 +135,7 @@ export function BookingPanel() {
                 <motion.div className="book-done" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }}>
                   <motion.span className="success-badge" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.15 }}>{Icon.check}</motion.span>
                   <h2>You’re booked{name ? `, ${name.split(' ')[0]}` : ''} ✦</h2>
-                  <p className="book-summary">{svc?.name} at our {st?.city} studio<br />{day !== null && fmtDay(days[day])} at {time}</p>
+                  <p className="book-summary">{svc?.name} at our {st?.city} studio<br />{day && fmtDay(day)} at {fmt12(time)}</p>
                   <p className="muted">Reference <b>{ref}</b>. A confirmation is on its way to your inbox. Need to change it? Call <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>.</p>
                   <Btn onClick={() => setBooking(null)}>Done</Btn>
                   <p className="footnote">Demo booking — no appointment was actually made.</p>
@@ -141,28 +181,25 @@ export function BookingPanel() {
                       {step === 2 && (
                         <>
                           <h2>Pick a date & time</h2>
-                          <div className="book-days" role="listbox" aria-label="Date">
-                            {days.map((d, i) => (
-                              <button type="button" key={i} className={day === i ? 'on' : ''} onClick={() => { setDay(i); setTime('') }}>
-                                <small>{d.toLocaleDateString('en-GB', { weekday: 'short' })}</small>
-                                <b>{d.getDate()}</b>
-                                <small>{d.toLocaleDateString('en-GB', { month: 'short' })}</small>
-                              </button>
-                            ))}
+                          <div className="book-when">
+                            <Calendar value={day} onChange={(d) => { setDay(d); setTime('') }} />
+                            <div className="book-times">
+                              {day ? (
+                                <motion.div key={day.toDateString()} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: EASE }}>
+                                  <p>{fmtDay(day)}</p>
+                                  <div>
+                                    {TIMES.map((t) => {
+                                      const full = taken(day, t)
+                                      return <button type="button" key={t} disabled={full} className={time === t ? 'on' : ''} onClick={() => setTime(t)} title={full ? 'Fully booked' : undefined} aria-label={full ? `${fmt12(t)}, fully booked` : fmt12(t)}>{fmt12(t)}</button>
+                                    })}
+                                  </div>
+                                  {TIMES.some((t) => taken(day, t)) && <p className="book-times-legend">Crossed-out times are fully booked.</p>}
+                                </motion.div>
+                              ) : (
+                                <p className="book-times-empty">Choose a date to see available times.</p>
+                              )}
+                            </div>
                           </div>
-                          <AnimatePresence>
-                            {day !== null && (
-                              <motion.div className="book-times" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-                                <p>{fmtDay(days[day])}</p>
-                                <div>
-                                  {TIMES.map((t) => {
-                                    const full = taken(days[day], t)
-                                    return <button type="button" key={t} disabled={full} className={time === t ? 'on' : ''} onClick={() => setTime(t)}>{full ? `${t} · full` : t}</button>
-                                  })}
-                                </div>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
                         </>
                       )}
                       {step === 3 && (
