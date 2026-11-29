@@ -1178,7 +1178,6 @@ small, .small, .rating, .footnote, .muted, .crumbs, .tcard small, .artist-role, 
 
 /* ═════════════════ Newsletter & footer: larger, clearer, uniform ═════════════════ */
 /* LUMÈ Letter */
-#join .eyebrow { font-size: 14px !important; font-weight: 500 !important; }
 .signup-body .lede { font-size: 17px !important; color: #6e4b55; }
 .signup-form input { font-size: 16px !important; }
 .signup-form .btn { font-size: 14px !important; }
@@ -1196,5 +1195,3 @@ small, .small, .rating, .footnote, .muted, .crumbs, .tcard small, .artist-role, 
 .socials { font-size: 14px !important; gap: 24px; }
 .socials a { color: #fff3ec; }
 .footer-bottom { font-size: 14px !important; opacity: 0.8; }
-#join .eyebrow { font-size: clamp(18px, 1.5vw, 22px) !important; font-weight: 600 !important; color: var(--maroon); margin-bottom: 14px; }
-#join .eyebrow .twinkle { font-size: 16px !important; }

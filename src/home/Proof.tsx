@@ -287,7 +287,6 @@ export function Signup() {
           <Petals count={6} />
           <img className="signup-img" src={img('rose')} alt="" loading="lazy" />
           <div className="signup-body">
-            <p className="eyebrow">The LUMÈ Letter</p>
             <Split text="15% off your *first* ritual" className="display" />
             <p className="lede">Join for early launches, studio invitations and one thoughtful email a week. Never more.</p>
             <AnimatePresence mode="wait">
