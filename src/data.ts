@@ -318,7 +318,7 @@ export const faqs = [
   { q: 'Do you test on animals?', a: 'Never. We are certified cruelty-free and every product in the collection is vegan.' },
   { q: 'How long does delivery take?', a: 'Orders ship within one working day. Standard delivery takes 2–4 days; express arrives next day in most cities. Shipping is free over $60.' },
   { q: 'Can I return something I have opened?', a: 'Yes. If a product is not right for you, return it within 30 days, opened or not, for a full refund.' },
-  { q: 'How do I book a studio appointment?', a: 'Choose a studio from the Studios section and pick a time, or call us on +91 99442 90218. Consultations are complimentary; treatments are free for Bloom and Atelier members.' },
+  { q: 'How do I book a studio appointment?', a: 'Choose a studio from the Studios section and pick a time, or call us on +91 99442 90218. Services start at $25 for shade matching; Bloom and Atelier members receive treatments as part of their membership.' },
   { q: 'How can I contact you?', a: 'Write to sanjanasan1606@gmail.com or call +91 99442 90218. We reply to every message within one working day.' },
 ]
 

@@ -7,10 +7,15 @@ import { Btn, EASE, Icon } from './ui'
 /* ───────── Studio consultation booking (demo — nothing is sent anywhere) ───────── */
 
 export const services = [
-  { id: 'consult', name: 'Skin consultation', time: '30 min', price: 'Complimentary', text: 'A one-to-one skin reading and a ritual written for you.' },
+  { id: 'consult', name: 'Skin consultation', time: '30 min', price: '$35', text: 'A one-to-one skin reading and a ritual written for you.' },
+  { id: 'shade', name: 'Shade matching', time: '20 min', price: '$25', text: 'Find your exact lip, blush and complexion shades.' },
   { id: 'facial', name: 'Signature facial', time: '45 min', price: '$85', text: 'Double cleanse, massage and our Cloud Peptide mask.' },
-  { id: 'shade', name: 'Shade matching', time: '20 min', price: 'Complimentary', text: 'Find your exact lip, blush and complexion shades.' },
+  { id: 'glow', name: 'Hydra-glow facial', time: '60 min', price: '$110', text: 'Deep hydration, gentle exfoliation and an LED finish.' },
+  { id: 'brows', name: 'Brow shaping & tint', time: '30 min', price: '$40', text: 'Mapped, shaped and softly tinted to frame your face.' },
+  { id: 'lash', name: 'Lash lift & tint', time: '45 min', price: '$65', text: 'A natural, lifted curl that lasts up to eight weeks.' },
+  { id: 'event', name: 'Occasion makeup', time: '60 min', price: '$95', text: 'Full makeup for a party, shoot or special evening.' },
   { id: 'masterclass', name: 'Makeup masterclass', time: '60 min', price: '$120', text: 'Learn the five-minute glow from one of our artists.' },
+  { id: 'bridal', name: 'Bridal makeup trial', time: '90 min', price: '$150', text: 'Plan your wedding look with a senior artist.' },
 ]
 const TIMES = ['09:00', '10:30', '12:00', '14:00', '15:30', '17:00', '18:30', '20:00']
 export const BOOK_HOURS = 'Mon – Fri (9.00 am to 9.00 pm)'
@@ -196,11 +201,11 @@ export function BookBand() {
         <motion.div className="book-band" initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -15% 0px' }} transition={{ duration: 1, ease: EASE }}>
           <div className="book-band-img"><img src={img('f-session')} alt="A LUMÈ artist applying blush during a consultation" loading="lazy" /></div>
           <div className="book-band-body">
-            <p className="book-band-kicker">In-studio · Complimentary</p>
+            <p className="book-band-kicker">In-studio · By appointment</p>
             <h2>Book a consultation</h2>
-            <p>Sit with one of our artists for thirty unhurried minutes. A skin reading, your perfect shades, and a ritual written just for you.</p>
+            <p>Sit with one of our artists for unhurried, one-to-one time. Skin readings, facials, brows, lashes and makeup — with a ritual written just for you.</p>
             <ul>
-              <li>{Icon.check} Free 30-minute session</li>
+              <li>{Icon.check} Nine services, from $25</li>
               <li>{Icon.check} Paris · Lisbon · Copenhagen · New York</li>
               <li>{Icon.check} Reschedule anytime</li>
             </ul>
