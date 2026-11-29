@@ -11,6 +11,7 @@ import './styles.css'
 import { scroller, StoreProvider } from './store'
 import { CartDrawer, Footer, Navbar, Preloader, QuickView, RouteCurtain, ScrollProgress, SearchPanel } from './shell'
 import { CursorFX } from './effects'
+import { BookingPanel } from './booking'
 import Home from './pages/Home'
 import { Checkout, ProductPage, Shop } from './pages/Store'
 
@@ -50,6 +51,7 @@ function App() {
       <CartDrawer />
       <QuickView />
       <SearchPanel />
+      <BookingPanel />
       <RouteCurtain />
       <CursorFX />
     </MotionConfig>

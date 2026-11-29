@@ -73,7 +73,10 @@ const NAV = [
   { label: 'Story', id: 'journey' },
   { label: 'Studios', id: 'studios' },
   { label: 'Artists', id: 'artists' },
+  { label: 'Book', id: 'book' },
 ]
+// what the curtain says while travelling to a home-page section
+const sectionLabel = (label: string) => (label === 'Story' ? 'Our Story' : label === 'Book' ? 'Book a consultation' : `The ${label}`)
 export function Navbar() {
   const { count, setCartOpen, setSearchOpen, wishlist } = useStore()
   const { scrollY } = useScroll()
@@ -92,14 +95,14 @@ export function Navbar() {
     if (item.to) return nav(item.to)
     // from another page: the route curtain plays, and we jump to the section while it still covers the screen
     if (loc.pathname !== '/') { scroller.pending = item.id; nav('/') }
-    else playCurtain(item.label === 'Story' ? 'Our Story' : `The ${item.label}`, () => jumpToId(item.id!))
+    else playCurtain(sectionLabel(item.label), () => jumpToId(item.id!))
   }
   return (
     <>
       <motion.header className={`nav ${solid ? 'solid' : ''}`} animate={{ y: hidden ? '-120%' : '0%' }} transition={{ duration: 0.6, ease: EASE }}>
         <div className="nav-inner">
           <nav className="nav-links" aria-label="Primary">
-            {NAV.map((i) => <button key={i.label} onClick={() => go(i)}><Scramble text={i.label} /></button>)}
+            {NAV.map((i) => <button key={i.label} className={i.id === 'book' ? 'nav-book' : undefined} onClick={() => go(i)}><Scramble text={i.label} /></button>)}
           </nav>
           <button className="nav-burger" onClick={() => setMenu((m) => !m)} aria-label="Menu" aria-expanded={menu}><i /><i /></button>
           <Link to="/" className="logo" aria-label={`${BRAND} home`}>{BRAND}</Link>
@@ -404,7 +407,7 @@ export function RouteCurtain() {
     if (first.current) { first.current = false; return }
     // heading to a section of the home page? name the section instead of "Home"
     const section = NAV.find((n) => n.id && n.id === scroller.pending)
-    setRun({ key: Date.now(), label: section ? (section.label === 'Story' ? 'Our Story' : `The ${section.label}`) : routeLabel(loc.pathname) })
+    setRun({ key: Date.now(), label: section ? sectionLabel(section.label) : routeLabel(loc.pathname) })
   }, [loc.pathname])
   useEffect(() => {
     const onPlay = (e: Event) => {

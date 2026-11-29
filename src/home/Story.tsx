@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { AnimatePresence, motion, useInView, useMotionValue, useScroll, useSpring, useTransform, useMotionValueEvent } from 'motion/react'
 import { artists, img, journey, rituals, studios } from '../data'
 import { RoseBloom } from '../rose'
-import { scroller } from '../store'
+import { scroller, useStore } from '../store'
 import { Btn, EASE, Icon, Reveal, SectionHead, Split, Tilt } from '../ui'
 
 /* ───────── Rituals: pinned, cards slide sideways as you scroll ───────── */
@@ -136,6 +136,7 @@ export function Journey() {
 
 /* ───────── Studios: hovered panel expands, click opens full-screen ───────── */
 export function Studios() {
+  const { setBooking } = useStore()
   const [hover, setHover] = useState(0)
   const [open, setOpen] = useState<number | null>(null)
   useEffect(() => {
@@ -170,7 +171,7 @@ export function Studios() {
               <h3>{studios[open].city}</h3>
               <p>{studios[open].text}</p>
               <p className="hours">{studios[open].hours}</p>
-              <Btn variant="light" onClick={() => setOpen(null)}>Book a consultation</Btn>
+              <Btn variant="light" onClick={() => { const city = studios[open].city; setOpen(null); setBooking(city) }}>Book a consultation</Btn>
             </motion.div>
             <button className="studio-close glass" onClick={() => setOpen(null)} aria-label="Close">{Icon.close}</button>
           </motion.div>
