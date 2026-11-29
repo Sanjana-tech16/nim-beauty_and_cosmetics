@@ -1196,3 +1196,5 @@ small, .small, .rating, .footnote, .muted, .crumbs, .tcard small, .artist-role, 
 .socials { font-size: 14px !important; gap: 24px; }
 .socials a { color: #fff3ec; }
 .footer-bottom { font-size: 14px !important; opacity: 0.8; }
+#join .eyebrow { font-size: clamp(18px, 1.5vw, 22px) !important; font-weight: 600 !important; color: var(--maroon); margin-bottom: 14px; }
+#join .eyebrow .twinkle { font-size: 16px !important; }
