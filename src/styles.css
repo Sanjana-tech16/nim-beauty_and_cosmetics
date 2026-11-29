@@ -45,7 +45,7 @@ svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-wi
 .section { padding-block: clamp(56px, 6.5vw, 104px); position: relative; }
 .center { text-align: center; }
 .muted { color: var(--muted); }
-.pad-top { padding-top: 200px; }
+.pad-top { padding-top: 200px !important; } /* must beat .empty's own padding so content clears the fixed navbar */
 .footnote { font-size: 12px; color: var(--muted); margin-top: 28px; text-align: center; letter-spacing: 0.02em; }
 
 /* ═════════════════ Type ═════════════════ */
@@ -977,10 +977,12 @@ svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-wi
   .pcard-actions { justify-content: flex-start; } .pcard-actions button { flex: 0 0 auto; padding: 0 14px; height: 36px; }
   .heart { top: 14px; right: 14px; width: 36px; height: 36px; }
   .journey-grid, .faq-grid, .pdp-grid, .checkout-grid, .signup, .quick { grid-template-columns: 1fr; }
-  .journey-visual { position: sticky; top: 80px; z-index: 2; }
+  /* phones: the picture scrolls with the page (never pinned over the chapter text) */
+  .journey-visual { position: relative; top: 0; z-index: auto; }
   .journey-sticky { position: relative; top: 0; max-width: none; }
-  .journey-frame { aspect-ratio: 16 / 11; }
-  .journey-strip { display: none; }
+  .journey-frame { aspect-ratio: 4 / 3.6; }
+  .journey-strip { display: flex; gap: 8px; }
+  .journey-strip button { border-radius: 12px; }
   .journey-steps { margin-top: 20px; }
   .studios { flex-direction: column; height: 720px; }
   .studio:not(.on) .studio-label { writing-mode: horizontal-tb; transform: none; }
@@ -1009,11 +1011,24 @@ svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-wi
   .float-badge { font-size: 11px; padding: 8px 12px; }
   .float-badge b { font-size: 18px; }
   .fb-1 { left: 2%; top: 4%; } .fb-2 { right: 2%; top: 8%; } .fb-3 { left: 2%; bottom: 4%; } .fb-4 { display: none; }
-  .shop-bar { position: static; }
-  .tabs { overflow-x: auto; flex-wrap: nowrap; max-width: 100%; }
+  .shop-bar { position: static; border-radius: 24px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .shop-bar .sort { justify-content: space-between; padding: 0 6px; }
+  .tabs { overflow-x: auto; flex-wrap: nowrap; max-width: 100%; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, #000 85%, transparent); mask: linear-gradient(90deg, #000 85%, transparent); }
+  .tabs::-webkit-scrollbar { display: none; }
   .tabs button { white-space: nowrap; padding: 9px 14px; }
 }
 @media (max-width: 560px) {
+  /* photo fan: badges would sit on the photos at this width */
+  .float-badge { display: none; }
+  .fan-stage { height: clamp(260px, 72vw, 340px); }
+  /* artists: brush strokes stay a soft wash behind the names */
+  .art-strokes { opacity: 0.22; }
+  .artist { gap: 2px 14px; }
+  .artist-role { position: relative; }
+  /* section heads: stack cleanly, full-width tabs/toggles */
+  .head { gap: 18px; }
+  .head-side { width: 100%; }
+  .toggle { width: 100%; }
   .cat-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .cat-meta { padding: 16px; }
   .cat-meta p { display: none; }
