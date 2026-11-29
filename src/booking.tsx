@@ -12,14 +12,15 @@ export const services = [
   { id: 'shade', name: 'Shade matching', time: '20 min', price: 'Complimentary', text: 'Find your exact lip, blush and complexion shades.' },
   { id: 'masterclass', name: 'Makeup masterclass', time: '60 min', price: '$120', text: 'Learn the five-minute glow from one of our artists.' },
 ]
-const TIMES = ['10:00', '11:00', '12:30', '14:00', '15:30', '17:00', '18:00']
+const TIMES = ['09:00', '10:30', '12:00', '14:00', '15:30', '17:00', '18:30', '20:00']
+export const BOOK_HOURS = 'Mon – Fri (9.00 am to 9.00 pm)'
 const STEPS = ['Studio', 'Service', 'Date & time', 'Your details']
 
-// next 14 open days (studios rest on Sundays); a few slots are "taken" so the calendar feels real
+// next 14 open days (consultations run Monday to Friday); a few slots are "taken" so the calendar feels real
 const upcomingDays = () => {
   const out: Date[] = []
   const d = new Date(); d.setHours(0, 0, 0, 0)
-  while (out.length < 14) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0) out.push(new Date(d)) }
+  while (out.length < 14) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) out.push(new Date(d)) }
   return out
 }
 const taken = (day: Date, t: string) => (day.getDate() * 7 + t.charCodeAt(1) + t.charCodeAt(3)) % 5 === 0
@@ -76,7 +77,7 @@ export function BookingPanel() {
                 <p>Book a consultation</p>
                 <h3>{st ? `${st.city} studio` : 'Four studios, one feeling'}</h3>
                 <ul>
-                  {st && <li>{st.area} · {st.hours}</li>}
+                  {st && <li>{st.area} · {BOOK_HOURS}</li>}
                   {svc && <li>{svc.name} · {svc.time}</li>}
                   {day !== null && <li>{fmtDay(days[day])}{time && ` · ${time}`}</li>}
                 </ul>
@@ -113,7 +114,7 @@ export function BookingPanel() {
                             {studios.map((s) => (
                               <button type="button" key={s.city} className={`book-card ${studio === s.city ? 'on' : ''}`} onClick={() => setStudio(s.city)}>
                                 <img src={img(s.img)} alt="" />
-                                <span><b>{s.city}</b><small>{s.area} · {s.hours}</small></span>
+                                <span><b>{s.city}</b><small>{s.area}</small><em className="book-hours">{BOOK_HOURS}</em></span>
                               </button>
                             ))}
                           </div>

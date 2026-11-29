@@ -1291,3 +1291,6 @@ small, .small, .rating, .footnote, .muted, .crumbs, .tcard small, .artist-role, 
 .nav-links .nav-book::after { display: none; }
 .nav-links .nav-book:hover { background: #6e2640; }
 @media (max-width: 860px) { .book-steps { margin-right: 60px !important; } }
+.book-hours { display: block; margin-top: 4px; font-size: 13px !important; font-weight: 500 !important; color: var(--maroon); }
+.book-card img { height: 92px; }
+.book-card span { padding: 10px 14px 12px; }
