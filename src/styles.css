@@ -1420,3 +1420,5 @@ small, .small, .rating, .footnote, .muted, .crumbs, .tcard small, .artist-role, 
 }
 @media (max-width: 560px) { .fan-card { width: 76px; border-width: 3px; border-radius: 14px; } }
 @media (max-width: 560px) { .fan-card { width: 68px; } }
+/* the petal canvas must float behind content, never take up space (beats older section rules) */
+.real-petals { position: absolute !important; inset: 0 !important; z-index: 0 !important; }
