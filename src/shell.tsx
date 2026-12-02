@@ -101,11 +101,11 @@ export function Navbar() {
     <>
       <motion.header className={`nav ${solid ? 'solid' : ''}`} animate={{ y: hidden ? '-120%' : '0%' }} transition={{ duration: 0.6, ease: EASE }}>
         <div className="nav-inner">
-          <nav className="nav-links" aria-label="Primary">
-            {NAV.map((i) => <button key={i.label} className={i.id === 'book' ? 'nav-book' : undefined} onClick={() => go(i)}><Scramble text={i.label} /></button>)}
-          </nav>
           <button className="nav-burger" onClick={() => setMenu((m) => !m)} aria-label="Menu" aria-expanded={menu}><i /><i /></button>
           <Link to="/" className="logo" aria-label={`${BRAND} home`}>{BRAND}</Link>
+          <nav className="nav-links" aria-label="Primary">
+            {NAV.map((i) => <button key={i.label} className={i.id === 'book' ? 'nav-book' : 'nav-link'} onClick={() => go(i)}><span>{i.label}</span></button>)}
+          </nav>
           <div className="nav-actions">
             <button onClick={() => setSearchOpen(true)} aria-label="Search">{Icon.search}</button>
             <button className="hide-sm" aria-label={`Wishlist, ${wishlist.length} items`} onClick={() => nav('/shop?wish=1')}>{Icon.heart}{wishlist.length > 0 && <span className="dot-count small">{wishlist.length}</span>}</button>
@@ -215,7 +215,6 @@ export function QuickView() {
               <button className="x" onClick={() => setQuick(null)} aria-label="Close">{Icon.close}</button>
               <p className="eyebrow">{quick.category} · {quick.kind}</p>
               <h3 className="display-sm">{quick.name}</h3>
-              <div className="rating"><Stars value={quick.rating} /> <span>{quick.rating} · {quick.reviews.toLocaleString()} reviews</span></div>
               <p className="price-lg">{money(quick.price)} {quick.compareAt && <s>{money(quick.compareAt)}</s>}</p>
               <p>{quick.description}</p>
               {quick.shades && <Shades shades={quick.shades} value={shade} onChange={setShade} />}

@@ -4,6 +4,7 @@ import { heroWords, img } from '../data'
 import { jumpToId } from '../store'
 import { playCurtain } from '../shell'
 import { Btn, EASE, Split } from '../ui'
+import { RealPetals } from '../effects'
 function WordRotate({ words }: { words: string[] }) {
   const [i, setI] = useState(0)
   useEffect(() => { const t = setInterval(() => setI((n) => (n + 1) % words.length), 2400); return () => clearInterval(t) }, [words.length])
@@ -63,11 +64,6 @@ export function Hero({ ready }: { ready: boolean }) {
               <Btn to="/shop">Shop the collection</Btn>
               <Btn variant="ghost" onClick={() => playCurtain('The Rituals', () => jumpToId('rituals'))}>Find your ritual</Btn>
             </motion.div>
-            <motion.ul className="hero-trust" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1.3 }}>
-              <li><b>4.9</b> ★★★★★ <span>48k reviews</span></li>
-              <li>Vegan &amp; cruelty-free</li>
-              <li>Refillable glass</li>
-            </motion.ul>
           </>
         )}
       </motion.div>
@@ -76,20 +72,23 @@ export function Hero({ ready }: { ready: boolean }) {
   )
 }
 
-/* ───────── Five photos fan out as you scroll, with floating badges ───────── */
+/* ───────── Seven product photos fan out as you scroll, with real petals falling behind ───────── */
 const FAN = [
-  { src: 'f-calm', r: -24, x: -128, y: 14 },
-  { src: 'p-serum', r: -12, x: -64, y: -2 },
-  { src: 'lume-jar', r: 0, x: 0, y: -8 },
-  { src: 'p-lipstick', r: 12, x: 64, y: -2 },
-  { src: 'f-glow', r: 24, x: 128, y: 14 },
+  { src: 'p-oil', r: -27, x: -165, y: 24 },
+  { src: 'p-serum', r: -18, x: -110, y: 9 },
+  { src: 'p-palette', r: -9, x: -55, y: 0 },
+  { src: 'lume-jar', r: 0, x: 0, y: -6 },
+  { src: 'p-lipstick', r: 9, x: 55, y: 0 },
+  { src: 'p-parfum', r: 18, x: 110, y: 9 },
+  { src: 'n-red', r: 27, x: 165, y: 24 },
 ]
+const MID = 3
 function FanCard({ c, i, p }: { c: (typeof FAN)[number]; i: number; p: MotionValue<number> }) {
-  const rotate = useTransform(p, [0, 1], [i * 2 - 4, c.r])
+  const rotate = useTransform(p, [0, 1], [(i - MID) * 1.5, c.r])
   const x = useTransform(p, [0, 1], ['0%', `${c.x}%`])
   const y = useTransform(p, [0, 1], ['0%', `${c.y}%`])
   return (
-    <motion.figure className="fan-card" style={{ rotate, x, y, zIndex: i === 2 ? 5 : 5 - Math.abs(i - 2) }}>
+    <motion.figure className="fan-card" style={{ rotate, x, y, zIndex: 10 - Math.abs(i - MID) }}>
       <img src={img(c.src)} alt="" loading="lazy" />
     </motion.figure>
   )
@@ -98,15 +97,11 @@ export function Fan() {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.9', 'center 0.55'] })
   const p = useSpring(scrollYProgress, { stiffness: 70, damping: 20 })
-  const badgeO = useTransform(p, [0.55, 1], [0, 1])
   return (
     <section className="fan section" ref={ref}>
+      <RealPetals count={22} />
       <div className="fan-stage">
         {FAN.map((c, i) => <FanCard key={c.src} c={c} i={i} p={p} />)}
-        <motion.div className="float-badge fb-1 glass" style={{ opacity: badgeO }}><b>98%</b> said skin felt softer*</motion.div>
-        <motion.div className="float-badge fb-2 glass" style={{ opacity: badgeO }}><i className="pulse-dot" /> Refillable glass</motion.div>
-        <motion.div className="float-badge fb-3 glass" style={{ opacity: badgeO }}>✦ Vegan · Cruelty-free</motion.div>
-        <motion.div className="float-badge fb-4 glass" style={{ opacity: badgeO }}><span className="avatars"><img src={img('f-freckle')} alt="" /><img src={img('f-gold')} alt="" /><img src={img('f-porcelain')} alt="" /></span>180k in the ritual</motion.div>
       </div>
     </section>
   )

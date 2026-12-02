@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion, useAnimate, useAnimationFrame, useMotionValue, useScroll, useSpring, useTransform, useVelocity, wrap } from 'motion/react'
 import { CONTACT, faqs, img, plans, testimonials } from '../data'
 import { Btn, Curtain, EASE, Icon, Reveal, RollNumber, SectionHead, spot, Split } from '../ui'
-import { Petals } from '../effects'
+import { RealPetals } from '../effects'
 
 /* ───────── Why LUMÈ: six live mini-animations ───────── */
 function TypingChat() {
@@ -284,7 +284,7 @@ export function Signup() {
       <div className="wrap">
         <div className="signup">
           <div className="rings" aria-hidden>{[0, 1, 2, 3].map((i) => <i key={i} style={{ animationDelay: `${i * 1.1}s` }} />)}</div>
-          <Petals count={6} />
+          <RealPetals count={8} />
           <img className="signup-img" src={img('rose')} alt="" loading="lazy" />
           <div className="signup-body">
             <Split text="15% off your *first* ritual" className="display" />
