@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { AnimatePresence, motion, useInView, useMotionValue, useScroll, useSpring, useTransform, useMotionValueEvent } from 'motion/react'
 import { artists, img, journey, rituals, studios } from '../data'
-import { RoseBloom } from '../rose'
 import { scroller, useStore } from '../store'
 import { Btn, EASE, Icon, Reveal, SectionHead, Split, Tilt } from '../ui'
 
@@ -60,8 +59,6 @@ export function Journey() {
   const ref = useRef<HTMLElement>(null)
   const frame = useRef<HTMLDivElement>(null)
   const [step, setStep] = useState(0)
-  const [play, setPlay] = useState(0)
-  const inView = useInView(frame, { amount: 0.45 })
   const items = useRef<(HTMLLIElement | null)[]>([])
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.6', 'end 0.6'] })
   const line = useSpring(scrollYProgress, { stiffness: 90, damping: 24 })
@@ -72,8 +69,6 @@ export function Journey() {
     items.current.forEach((li, i) => { if (li && li.getBoundingClientRect().top < innerHeight * 0.55) s = i })
     setStep(s)
   })
-  // the bloom "film" plays each time chapter one comes into view
-  useEffect(() => { if (inView && step === 0) setPlay((p) => p + 1) }, [inView, step])
   const goTo = (i: number) => {
     const li = items.current[i]
     if (!li) return
@@ -90,21 +85,14 @@ export function Journey() {
             <div className="journey-sticky">
               <div className="journey-frame" ref={frame}>
                 <AnimatePresence initial={false}>
-                  {step === 0 ? (
-                    <motion.div key="bloom" className="journey-media" initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ opacity: 1 }} transition={{ duration: 1.1, ease: EASE }}>
-                      <RoseBloom play={play} />
-                    </motion.div>
-                  ) : (
-                    <motion.div key={step} className="journey-media" initial={{ clipPath: 'inset(100% 0 0 0)' }} animate={{ clipPath: 'inset(0% 0 0 0)' }} exit={{ opacity: 1 }} transition={{ duration: 1.1, ease: EASE }}>
-                      {/* slow Ken Burns drift while each chapter is on screen */}
-                      <motion.img src={img(journey[step].img)} alt={journey[step].title} initial={{ scale: 1.18 }} animate={{ scale: 1.02 }} transition={{ duration: 7, ease: 'easeOut' }} />
-                    </motion.div>
-                  )}
+                  <motion.div key={step} className="journey-media" initial={{ clipPath: 'inset(100% 0 0 0)' }} animate={{ clipPath: 'inset(0% 0 0 0)' }} exit={{ opacity: 1 }} transition={{ duration: 1.1, ease: EASE }}>
+                    {/* slow Ken Burns drift while each chapter is on screen */}
+                    <motion.img src={img(journey[step].img)} alt={journey[step].title} initial={{ scale: 1.18 }} animate={{ scale: 1.02 }} transition={{ duration: 7, ease: 'easeOut' }} />
+                  </motion.div>
                 </AnimatePresence>
                 <AnimatePresence mode="wait">
                   <motion.span key={step} className="journey-numeral" initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -30, opacity: 0 }} transition={{ duration: 0.7, ease: EASE }}>0{step + 1}</motion.span>
                 </AnimatePresence>
-                {step === 0 && <button className="journey-replay glass" onClick={() => setPlay((p) => p + 1)}>↻ Replay bloom</button>}
                 <div className="journey-caption glass"><span>0{step + 1} / 0{journey.length}</span>{journey[step].title}</div>
               </div>
               <div className="journey-strip" role="tablist" aria-label="Chapters">
