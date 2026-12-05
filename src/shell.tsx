@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+﻿import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useSpring, useMotionValueEvent, useTransform, animate } from 'motion/react'
 import { BRAND, CONTACT, getProduct, img, money, products, type Product } from './data'
@@ -70,7 +70,7 @@ export function SectionRail({ ids }: { ids: { id: string; label: string }[] }) {
 const NAV = [
   { label: 'Shop', to: '/shop' },
   { label: 'Rituals', id: 'rituals' },
-  { label: 'Story', id: 'journey' },
+  { label: 'Story', id: 'manifesto' },
   { label: 'Studios', id: 'studios' },
   { label: 'Artists', id: 'artists' },
   { label: 'Book', id: 'book' },
