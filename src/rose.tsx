@@ -36,7 +36,7 @@ function leafPath(ctx: CanvasRenderingContext2D, l: number, w: number) {
   ctx.closePath()
 }
 
-export function drawRose(ctx: CanvasRenderingContext2D, W: number, H: number, t: number, time: number) {
+export function drawRose(ctx: CanvasRenderingContext2D, W: number, H: number, t: number, time: number, backdrop = true) {
   ctx.clearRect(0, 0, W, H)
   const cx = W / 2, cy = H * 0.5
   const R = Math.min(W, H) * 0.3
@@ -48,7 +48,7 @@ export function drawRose(ctx: CanvasRenderingContext2D, W: number, H: number, t:
   bg.addColorStop(0.55, 'rgba(246, 220, 214, 0.6)')
   bg.addColorStop(1, 'rgba(233, 196, 196, 0.9)')
   ctx.fillStyle = bg
-  ctx.fillRect(0, 0, W, H)
+  if (backdrop) ctx.fillRect(0, 0, W, H)
 
   ctx.save()
   ctx.translate(cx, cy)
