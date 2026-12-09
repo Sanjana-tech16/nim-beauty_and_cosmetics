@@ -1668,3 +1668,20 @@ small, .small, .rating, .footnote, .muted, .crumbs, .tcard small, .artist-role, 
   .foot-brand { grid-column: 1 / -1; }
   .foot-note { flex-basis: 100%; order: 3; text-align: left; }
 }
+
+/* ═════════ Hero film: scroll-scrubbed frame sequence ═════════ */
+.cine { height: 540vh; background: #f6e6e3; }
+.cine-bg { background: linear-gradient(90deg, #fbf3f1, #f1dfdb); }
+.cine-film-wrap { position: absolute; inset: 0; z-index: 0; will-change: transform; transform-origin: 62% 55%; }
+.cine-film { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@media (min-width: 861px) { .cine-film-wrap { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); } }
+/* a soft pearl veil from the left so the copy always reads, whatever the frame shows */
+.cine-veil { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(255, 247, 245, 0.92) 0%, rgba(255, 247, 245, 0.78) 26%, rgba(255, 247, 245, 0.3) 46%, rgba(255, 247, 245, 0) 62%); }
+.cine-copy-layer { z-index: 3; }
+@media (max-width: 860px) {
+  .cine { height: 480vh; }
+  .cine-film-wrap { inset: auto 0 0 0; height: 64%; transform-origin: 50% 70%; }
+  .cine-film-wrap { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 24%); mask-image: linear-gradient(180deg, transparent 0, #000 24%); }
+  .cine-veil { background: linear-gradient(180deg, rgba(255, 247, 245, 0.96) 0%, rgba(255, 247, 245, 0.85) 30%, rgba(255, 247, 245, 0) 44%); }
+}
+@media (min-width: 861px) { .cine-final .cine-sub { max-width: 26em; } }
