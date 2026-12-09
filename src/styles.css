@@ -1742,3 +1742,32 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display
   .fan-card { width: 50px; border-width: 2px; border-radius: 9px; }
   .fan-stage { height: 200px; }
 }
+
+/* ═════════════════ Site-wide type in the hero's style (Jost) ═════════════════
+   Headings: medium weight in deep rose, accent words in a lighter rose italic.
+   Text: regular weight in a darker tone, one step larger. Delete this block to go back. */
+:root {
+  --t-head: #7c2f45;
+  --t-accent: #b0607a;
+  --t-text: #6b3a48;
+  --t-soft: #8a5a66;
+  --fs-body: clamp(16px, 1.05vw, 17px);
+  --fs-small: 14px;
+  --fs-h3: clamp(19px, 1.5vw, 23px);
+}
+/* headings */
+h1, h2, .display, .display-xl, .display-sm, .hero-title, .split-char, .split-slide { font-weight: 500 !important; letter-spacing: -0.02em !important; }
+.display, .display-xl, .display-sm, .split, .head h2 { color: var(--t-head); }
+.display em, .display-sm em, .display-xl em, .split-word.em, .split-slide.em, h2 em { font-style: italic !important; color: var(--t-accent); }
+.split-word.em .split-char, .split-slide.em, .display em, .display-sm em, .display-xl em, h2 em { font-weight: 300 !important; }
+/* sub-headings */
+h3, .pcard-name, .cat-meta h3, .why-card h3 { font-weight: 500 !important; }
+.atelier-list h3, .glass-points h3, .source h3, .why-card h3 { color: var(--t-head); }
+/* body text */
+body, p, li, blockquote, .manifesto-text { font-weight: 400 !important; }
+.lede, .atelier-list p, .glass-points p, .why-card p, .cat-meta p, .ritual-body p, .ritual-body li, .ptabs-body, .faq p { color: var(--t-text); }
+.muted, small, .small, .pcard-kind, .footnote, .crumbs { color: var(--t-soft); }
+.manifesto-text { color: var(--t-head); }
+/* labels */
+.eyebrow { font-weight: 500 !important; color: #b25f78; }
+.atelier-list li > span { font-weight: 600; }
