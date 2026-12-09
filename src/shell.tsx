@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useSpring, useMotionValueEvent, useTransform, animate } from 'motion/react'
 import { BRAND, CONTACT, getProduct, img, money, products, type Product } from './data'
@@ -68,15 +68,16 @@ export function SectionRail({ ids }: { ids: { id: string; label: string }[] }) {
 
 /* ───────── Navbar ───────── */
 const NAV = [
-  { label: 'Shop', to: '/shop' },
+  { label: 'Collection', to: '/shop' },
+  { label: 'Philosophy', id: 'manifesto' },
   { label: 'Rituals', id: 'rituals' },
-  { label: 'Story', id: 'manifesto' },
-  { label: 'Studios', id: 'studios' },
-  { label: 'Artists', id: 'artists' },
-  { label: 'Book', id: 'book' },
+  { label: 'Atelier', id: 'atelier' },
+  { label: 'Ingredients', id: 'ingredients' },
+  { label: 'Sustainability', id: 'sustainability' },
 ]
 // what the curtain says while travelling to a home-page section
-const sectionLabel = (label: string) => (label === 'Story' ? 'Our Story' : label === 'Book' ? 'Book a consultation' : `The ${label}`)
+const CURTAIN: Record<string, string> = { Philosophy: 'Our Philosophy', Rituals: 'The Rituals', Atelier: 'The Atelier', Ingredients: 'The Source', Sustainability: 'Glass for Life' }
+const sectionLabel = (label: string) => CURTAIN[label] ?? label
 export function Navbar() {
   const { count, setCartOpen, setSearchOpen, wishlist } = useStore()
   const { scrollY } = useScroll()
@@ -104,7 +105,7 @@ export function Navbar() {
           <button className="nav-burger" onClick={() => setMenu((m) => !m)} aria-label="Menu" aria-expanded={menu}><i /><i /></button>
           <Link to="/" className="logo" aria-label={`${BRAND} home`}>{BRAND}</Link>
           <nav className="nav-links" aria-label="Primary">
-            {NAV.map((i) => <button key={i.label} className={i.id === 'book' ? 'nav-book' : 'nav-link'} onClick={() => go(i)}><span>{i.label}</span></button>)}
+            {NAV.map((i) => <button key={i.label} className="nav-link" onClick={() => go(i)}><span>{i.label}</span></button>)}
           </nav>
           <div className="nav-actions">
             <button onClick={() => setSearchOpen(true)} aria-label="Search">{Icon.search}</button>
