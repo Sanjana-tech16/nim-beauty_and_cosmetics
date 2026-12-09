@@ -9,7 +9,7 @@ import '@fontsource/instrument-serif/400.css'
 import '@fontsource/instrument-serif/400-italic.css'
 import './styles.css'
 import { scroller, StoreProvider } from './store'
-import { CartDrawer, Footer, Navbar, Preloader, QuickView, RouteCurtain, ScrollProgress, SearchPanel } from './shell'
+import { CartDrawer, Footer, Navbar, Preloader, QuickView, RouteCurtain, SearchPanel } from './shell'
 import { BookingPanel } from './booking'
 import Home from './pages/Home'
 import { Checkout, ProductPage, Shop } from './pages/Store'
@@ -35,7 +35,6 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       {!preGone && <Preloader onLift={lift} onDone={() => setPreGone(true)} />}
-      <ScrollProgress />
       <Navbar />
       <AnimatePresence mode="wait">
         <Routes location={loc} key={loc.pathname}>
