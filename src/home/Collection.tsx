@@ -15,7 +15,6 @@ export function Manifesto() {
         className="manifesto-text"
         text="We believe beauty should feel like a quiet moment, not a list of steps. So we make fewer things, slowly and beautifully: textures that melt, colours that look like skin, and glass you keep for years. Wear it softly. Wear it daily. Let it become yours."
       />
-      <Reveal className="manifesto-sign"><span>— Aditi Krishnan, founder</span></Reveal>
     </section>
   )
 }
@@ -47,7 +46,7 @@ export function Categories() {
   return (
     <section className="section" id="categories">
       <div className="wrap">
-        <SectionHead eyebrow="Shop by category" title="Four ways *to* bloom" text="From the first cleanse to the last mist of fragrance — everything in the house, edited down to what you will actually love." />
+        <SectionHead eyebrow="Shop by category" title="Four ways *to* bloom" />
         {/* two independent columns: wide landscapes on the left, offset portraits on the right */}
         <div className="ed-grid">
           {[[0, 2], [1, 3]].map((col, ci) => (

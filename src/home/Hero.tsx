@@ -167,10 +167,6 @@ export function Hero({ ready }: { ready: boolean }) {
 
   /* atmosphere */
   const bubblesO = useTransform(p, [0.68, 0.72, 0.78, 0.81], [0, 1, 1, 0])
-  const cueO = useTransform(p, [0, 0.03], [1, 0])
-  const bar = useTransform(p, [0, 1], ['0%', '100%'])
-  const [ch, setCh] = useState(0)
-  useMotionValueEvent(p, 'change', (v) => setCh(Math.max(0, CHAPTERS.findIndex((c) => v < c.to || c.to === 1))))
 
   return (
     <section className="cine" id="top" ref={ref} aria-label="LUMÈ — The Art of Bloom">
@@ -228,13 +224,6 @@ export function Hero({ ready }: { ready: boolean }) {
           </Chapter>
         </div>
 
-        {/* scroll cue + glass chapter progress */}
-        <motion.div className="cine-cue" style={{ opacity: cueO }} aria-hidden><span>Scroll to bloom</span><i /></motion.div>
-        <div className="cine-progress glass-pill" aria-hidden>
-          <b>{CHAPTERS[ch].n}</b><span>{CHAPTERS[ch].name}</span>
-          <span className="cine-bar"><motion.i style={{ width: bar }} /></span>
-          <em>08</em>
-        </div>
       </motion.div>
     </section>
   )
@@ -242,13 +231,13 @@ export function Hero({ ready }: { ready: boolean }) {
 
 /* ───────── Seven product photos fan out as you scroll, with real petals falling behind ───────── */
 const FAN = [
-  { src: 'p-oil', r: -27, x: -165, y: 24 },
-  { src: 'p-serum', r: -18, x: -110, y: 9 },
-  { src: 'p-palette', r: -9, x: -55, y: 0 },
-  { src: 'lume-jar', r: 0, x: 0, y: -6 },
-  { src: 'p-lipstick', r: 9, x: 55, y: 0 },
-  { src: 'p-parfum', r: 18, x: 110, y: 9 },
-  { src: 'n-red', r: 27, x: 165, y: 24 },
+  { src: 'p-oil', r: -18, x: -339, y: 26 },
+  { src: 'p-serum', r: -12, x: -226, y: 10 },
+  { src: 'p-palette', r: -6, x: -113, y: 2 },
+  { src: 'lume-jar', r: 0, x: 0, y: -4 },
+  { src: 'p-lipstick', r: 6, x: 113, y: 2 },
+  { src: 'p-parfum', r: 12, x: 226, y: 10 },
+  { src: 'n-red', r: 18, x: 339, y: 26 },
 ]
 const MID = 3
 function FanCard({ c, i, p }: { c: (typeof FAN)[number]; i: number; p: MotionValue<number> }) {

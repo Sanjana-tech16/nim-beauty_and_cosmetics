@@ -1517,3 +1517,7 @@ small, .small, .rating, .footnote, .muted, .crumbs, .tcard small, .artist-role, 
 .jar-sub { font-size: 6px; font-weight: 400; letter-spacing: 2.2px; }
 .tex-img { filter: saturate(0) brightness(1.18) contrast(0.85); }
 .cine-texture::after { background: linear-gradient(135deg, #f9dbe4, #f5c9d7 45%, #fde9ef); }
+@media (max-width: 560px) { .fan-card { width: 54px; border-width: 2px; border-radius: 10px; } }
+.fan-card { width: clamp(80px, 10.5vw, 168px); }
+@media (max-width: 560px) { .fan-card { width: 46px; border-radius: 9px; } }
+@media (max-width: 560px) { .fan-card { width: 41px; } }
