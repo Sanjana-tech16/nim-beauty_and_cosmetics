@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useSpring, useMotionValueEvent, animate } from 'motion/react'
 import { BRAND, CONTACT, getProduct, img, money, products, type Product } from './data'
 import { jumpToId, scroller, scrollToId, useStore } from './store'
-import { Btn, EASE, Icon, Scramble } from './ui'
+import { Btn, EASE, Icon } from './ui'
 
 /* ───────── Preloader: 0→100 counter, then a curved curtain lifts away ───────── */
 export function Preloader({ onLift, onDone }: { onLift: () => void; onDone: () => void }) {
@@ -221,35 +221,44 @@ export function SearchPanel() {
 
 /* ───────── Footer ───────── */
 export function Footer() {
-  const cols = [
-    { h: 'Shop', l: ['Skincare', 'Makeup', 'Fragrance', 'Body', 'Gift sets'] },
-    { h: 'House', l: ['Our story', 'Studios', 'Artists', 'Journal', 'Careers'] },
-    { h: 'Care', l: ['Shipping', 'Returns', 'Refill programme', 'Contact', 'FAQ'] },
-  ]
+  const nav = useNavigate()
+  const loc = useLocation()
+  const goSection = (label: string, id: string) => {
+    if (loc.pathname !== '/') { scroller.pending = id; nav('/') }
+    else playCurtain(sectionLabel(label), () => jumpToId(id))
+  }
+  const toTop = () => (scroller.lenis ? scroller.lenis.scrollTo(0, { duration: 1.6 }) : scrollTo({ top: 0, behavior: 'smooth' }))
+  const cats = ['Skincare', 'Makeup', 'Fragrance', 'Body', 'Sets']
   return (
-    <footer className="footer">
-      <div className="wrap footer-top">
-        <div className="footer-intro">
-          <p className="display-sm">Beauty, composed<br /><em>like a ritual.</em></p>
-          <p className="muted">Studios in Paris, Lisbon, Copenhagen and New York. Formulated in France, shipped worldwide.</p>
-          <div className="footer-contact">
-            <a href={`mailto:${CONTACT.email}`}><span>Email</span>{CONTACT.email}</a>
-            <a href={CONTACT.phoneHref}><span>Call</span>{CONTACT.phone}</a>
+    <footer className="foot">
+      <div className="foot-glow" aria-hidden />
+      <div className="wrap foot-top">
+        <div className="foot-brand">
+          <Link to="/" className="foot-logo" aria-label={`${BRAND} home`}>{BRAND}</Link>
+          <p className="foot-line">Fewer things,<br />made <em>beautifully.</em></p>
+          <div className="foot-contact">
+            <a href={`mailto:${CONTACT.email}`}><span>Write to us</span>{CONTACT.email}</a>
+            <a href={CONTACT.phoneHref}><span>Call us</span>{CONTACT.phone}</a>
           </div>
-          <div className="socials">{['Instagram', 'TikTok', 'Pinterest', 'YouTube'].map((s) => <a key={s} href="#" onClick={(e) => e.preventDefault()}><Scramble text={s} /></a>)}</div>
         </div>
-        {cols.map((c) => (
-          <div key={c.h} className="footer-col">
-            <p className="eyebrow">{c.h}</p>
-            {c.l.map((l) => (l === 'Contact'
-              ? <a key={l} href={`mailto:${CONTACT.email}`}>{l}</a>
-              : <Link key={l} to={c.h === 'Shop' ? '/shop' : '/'}>{l}</Link>))}
-          </div>
-        ))}
+        <nav className="foot-col" aria-label="Explore">
+          <p className="foot-h">Explore</p>
+          <Link to="/shop">Collection</Link>
+          {NAV.filter((n) => n.id).map((n) => <button key={n.label} onClick={() => goSection(n.label, n.id!)}>{n.label}</button>)}
+        </nav>
+        <nav className="foot-col" aria-label="Categories">
+          <p className="foot-h">Categories</p>
+          {cats.map((c) => <Link key={c} to={`/shop?c=${c}`}>{c}</Link>)}
+        </nav>
+        <div className="foot-col">
+          <p className="foot-h">Follow</p>
+          {['Instagram', 'Pinterest', 'YouTube', 'TikTok'].map((x) => <a key={x} href="#" onClick={(e) => e.preventDefault()}>{x} <i aria-hidden>↗</i></a>)}
+        </div>
       </div>
-      <div className="wrap footer-bottom">
-        <span>© 2026 {BRAND} Beauty. Demo storefront — all products, prices and reviews are placeholders.</span>
-        <span>Privacy · Terms · Accessibility</span>
+      <div className="wrap foot-bottom">
+        <span>© 2026 {BRAND} Beauty · Paris</span>
+        <span className="foot-note">A display website: products are shown for inspiration only and are not for sale.</span>
+        <button className="foot-top-btn" onClick={toTop}>Back to top <i aria-hidden>↑</i></button>
       </div>
     </footer>
   )
