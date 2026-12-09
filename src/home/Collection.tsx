@@ -78,7 +78,7 @@ function BestsellersDecor() {
 const TABS = ['All', 'Skincare', 'Makeup', 'Fragrance', 'Sets'] as const
 export function Bestsellers() {
   const [tab, setTab] = useState<(typeof TABS)[number]>('All')
-  const list = useMemo(() => products.filter((p) => p.bestseller && (tab === 'All' || p.category === tab)).concat(tab === 'All' ? [] : products.filter((p) => !p.bestseller && p.category === tab)).slice(0, 12), [tab])
+  const list = useMemo(() => products.filter((p) => p.bestseller && (tab === 'All' || p.category === tab)).concat(tab === 'All' ? [] : products.filter((p) => !p.bestseller && p.category === tab)).slice(0, 8), [tab])
   return (
     <section className="section" id="bestsellers">
       <BestsellersDecor />
