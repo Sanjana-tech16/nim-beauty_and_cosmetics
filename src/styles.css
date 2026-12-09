@@ -1771,3 +1771,5 @@ body, p, li, blockquote, .manifesto-text { font-weight: 400 !important; }
 /* labels */
 .eyebrow { font-weight: 500 !important; color: #b25f78; }
 .atelier-list li > span { font-weight: 600; }
+/* headings: the accent words are as bold as the rest, only their colour differs */
+.split-word.em .split-char, .split-slide.em, .display em, .display-sm em, .display-xl em, h2 em, .cine-head em, .cine-title em { font-weight: 500 !important; font-style: normal !important; }
