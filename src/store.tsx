@@ -36,9 +36,6 @@ interface Store {
   setSearchOpen: (v: boolean) => void
   quick: Product | null
   setQuick: (p: Product | null) => void
-  /** booking panel: null = closed, '' = open with no studio chosen, otherwise the pre-selected studio */
-  booking: string | null
-  setBooking: (studio: string | null) => void
 }
 const Ctx = createContext<Store | null>(null)
 export const useStore = () => useContext(Ctx)!
@@ -53,13 +50,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [cartOpen, setCartOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [quick, setQuick] = useState<Product | null>(null)
-  const [booking, setBooking] = useState<string | null>(null)
 
   useEffect(() => { try { localStorage.setItem('lume-cart', JSON.stringify(cart)) } catch { /* private mode */ } }, [cart])
   useEffect(() => { try { localStorage.setItem('lume-wish', JSON.stringify(wishlist)) } catch { /* private mode */ } }, [wishlist])
 
   // Lock page scroll while any overlay is open.
-  const locked = cartOpen || searchOpen || !!quick || booking !== null
+  const locked = cartOpen || searchOpen || !!quick
   useEffect(() => {
     if (locked) scroller.lenis?.stop(); else scroller.lenis?.start()
     document.documentElement.classList.toggle('locked', locked)
@@ -75,10 +71,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const toggleWish = useCallback((id: string) => setWishlist((w) => (w.includes(id) ? w.filter((x) => x !== id) : [...w, id])), [])
 
   const value = useMemo<Store>(() => ({
-    cart, wishlist, add, setQty, clear, toggleWish, cartOpen, setCartOpen, searchOpen, setSearchOpen, quick, setQuick, booking, setBooking,
+    cart, wishlist, add, setQty, clear, toggleWish, cartOpen, setCartOpen, searchOpen, setSearchOpen, quick, setQuick,
     count: cart.reduce((n, l) => n + l.qty, 0),
     subtotal: cart.reduce((n, l) => n + l.qty * (getProduct(l.id)?.price ?? 0), 0),
-  }), [cart, wishlist, add, setQty, clear, toggleWish, cartOpen, searchOpen, quick, booking])
+  }), [cart, wishlist, add, setQty, clear, toggleWish, cartOpen, searchOpen, quick])
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

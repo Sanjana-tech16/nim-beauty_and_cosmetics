@@ -1,10 +1,9 @@
 import { Hero, Fan } from '../home/Hero'
 import { Bestsellers, Categories, Manifesto } from '../home/Collection'
-import { Artists, Rituals, Studios } from '../home/Story'
-import { FAQ, Pricing, Signup, Testimonials, Why, WordBand } from '../home/Proof'
+import { Rituals } from '../home/Story'
+import { Why, WordBand } from '../home/Proof'
+import { Atelier, Closing, Ingredients, Standard, Sustainability } from '../home/Brand'
 import { Page } from '../shell'
-import { BookBand } from '../booking'
-
 
 export default function Home({ ready }: { ready: boolean }) {
   return (
@@ -15,15 +14,13 @@ export default function Home({ ready }: { ready: boolean }) {
       <Categories />
       <Bestsellers />
       <Rituals />
-      <Studios />
-      <Artists />
+      <Atelier />
+      <Ingredients />
       <Why />
       <WordBand />
-      <Testimonials />
-      <Pricing />
-      <FAQ />
-      <Signup />
-      <BookBand />
+      <Standard />
+      <Sustainability />
+      <Closing />
     </Page>
   )
 }
