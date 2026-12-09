@@ -1703,3 +1703,24 @@ small, .small, .rating, .footnote, .muted, .crumbs, .tcard small, .artist-role, 
 }
 .cine-product, .cine-sub, .cine-notes li { color: #87404f; }
 .cine-notes li { font-weight: 500; }
+.cine { height: 640vh; }
+@media (max-width: 860px) { .cine { height: 560vh; } }
+
+/* ═════════ Hero chapters: one shared layout for all six ═════════ */
+.cine-copy { max-width: min(560px, 42vw); }
+.cine-tag { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; font-size: 12px !important; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #b25f78; }
+.cine-tag b { font-weight: 600; color: #7c2f45; }
+.cine-tag i { width: 36px; height: 1px; background: currentColor; opacity: 0.6; }
+.cine-head { margin: 0 0 18px; font-size: clamp(38px, 4.2vw, 68px) !important; font-weight: 500 !important; line-height: 1.06 !important; letter-spacing: -0.025em; color: #7c2f45; }
+.cine-head em { display: block; font-style: italic; font-weight: 300; color: #b0607a; }
+.cine-copy .cine-sub { max-width: 26em; margin: 0; font-size: clamp(15px, 1.1vw, 17px) !important; line-height: 1.65; color: #87404f; }
+.cine-copy .hero-ctas { margin-top: 30px; }
+@media (max-width: 860px) {
+  .cine-copy { max-width: none; }
+  .cine-tag { justify-content: center; margin-bottom: 12px; }
+  .cine-head { font-size: clamp(30px, 8.4vw, 40px) !important; margin-bottom: 10px; }
+  .cine-copy .cine-sub { margin: 0 auto; font-size: 14px !important; }
+  .cine-copy .hero-ctas { margin-top: 18px; justify-content: center; }
+}
+.cine-veil { background: linear-gradient(90deg, rgba(252, 232, 231, 0.9) 0%, rgba(252, 232, 231, 0.74) 30%, rgba(252, 232, 231, 0.24) 50%, rgba(252, 232, 231, 0) 64%); }
+@media (max-width: 860px) { .cine-veil { background: linear-gradient(180deg, rgba(252, 232, 231, 0.94) 0%, rgba(252, 232, 231, 0.8) 30%, rgba(252, 232, 231, 0) 46%); } }

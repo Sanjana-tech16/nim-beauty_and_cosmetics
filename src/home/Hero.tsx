@@ -12,16 +12,17 @@ import { RealPetals } from '../effects'
    canvas. Scroll progress picks the frame, so it plays forward as you scroll down and rewinds as
    you scroll up. When the film ends it dissolves into the still backdrop for the closing copy. */
 
-const FRAMES = 256 // 16 frames a second over the 16-second film
-const FILM_END = 0.82 // after this the film dissolves into the backdrop for the closing copy
+const FRAMES = 352 // 16 frames a second over the 22-second film
+const FILM_END = 0.9 // the film's last frame is the backdrop itself; the rest of the scroll holds it
 
 const CHAPTERS = [
-  { n: '01', name: 'The Reveal', from: 0, to: 0.15 },
-  { n: '02', name: 'The Unveiling', from: 0.15, to: 0.3 },
-  { n: '03', name: 'The Texture', from: 0.3, to: 0.44 },
-  { n: '04', name: 'The Essence', from: 0.44, to: 0.6 },
-  { n: '05', name: 'The Return', from: 0.6, to: 0.84 },
-  { n: '06', name: 'The Signature', from: 0.86, to: 1 },
+  { n: '01', name: 'The Reveal', from: 0, to: 0.1, title: <>A ritual born <em>from nature.</em></>, sub: 'Petals, dew and soft light — where every LUMÈ ritual begins.' },
+  { n: '02', name: 'The Unveiling', from: 0.1, to: 0.2, title: <>A softer kind <em>of perfection.</em></>, sub: 'LUMÈ Peptide Cloud Cream, beneath a rose-gold lid.' },
+  { n: '03', name: 'The Texture', from: 0.2, to: 0.33, title: <>Silky <em>by nature.</em></>, sub: 'A weightless cream that melts into skin and leaves it soft.' },
+  { n: '04', name: 'The Essence', from: 0.33, to: 0.43, title: <>Inspired <em>by nature.</em></>, sub: 'Hydrating, radiant and kind to every skin type.' },
+  { n: '05', name: 'The Return', from: 0.43, to: 0.66, title: <>And beauty <em>finds its place.</em></>, sub: 'A quiet ritual that settles into your everyday.' },
+  // 0.66 → 0.8: no copy, a wave of petals sweeps the jar away and the camera settles on the stone
+  { n: '06', name: 'The Signature', from: 0.8, to: 1, title: <>Let your beauty <em>unfold.</em></>, sub: 'Discover the LUMÈ collection — clean, sensorial skincare and colour, composed in Paris.' },
 ]
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
@@ -37,13 +38,16 @@ function useChapter(p: MotionValue<number>, i: number) {
   return { opacity, y, filter }
 }
 
-function Chapter({ p, i, className = '', children }: { p: MotionValue<number>; i: number; className?: string; children: React.ReactNode }) {
+/** every chapter shares one layout: number and name, a headline, one supporting line (+ optional actions) */
+function Chapter({ p, i, children }: { p: MotionValue<number>; i: number; children?: React.ReactNode }) {
   const style = useChapter(p, i)
   const [on, setOn] = useState(i === 0)
   useMotionValueEvent(style.opacity, 'change', (o) => setOn(o > 0.5))
   return (
-    <motion.div className={`cine-copy ${className}`} style={style} aria-hidden={!on}>
-      <span className="cine-tag">{CHAPTERS[i].n} · {CHAPTERS[i].name}</span>
+    <motion.div className="cine-copy" style={style} aria-hidden={!on}>
+      <span className="cine-tag"><b>{CHAPTERS[i].n}</b><i />{CHAPTERS[i].name}</span>
+      {i === CHAPTERS.length - 1 ? <h2 className="cine-head">{CHAPTERS[i].title}</h2> : <p className="cine-head">{CHAPTERS[i].title}</p>}
+      <p className="cine-sub">{CHAPTERS[i].sub}</p>
       {children}
     </motion.div>
   )
@@ -110,43 +114,27 @@ export function Hero({ ready }: { ready: boolean }) {
   useEffect(() => { const m = matchMedia('(min-width: 861px)'); const f = () => setWide(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f) }, [])
 
   /* a slow push-in over the whole film, and the soft veil behind the copy deepens for the finale */
-  const filmScale = useTransform(p, [0, FILM_END, 1], [1.06, 1, 1])
+  const filmScale = useTransform(p, [0, 0.64, FILM_END, 1], [1.05, 1, 1, 1])
   const veil = useTransform(p, [0, 0.8, 0.92], [0.85, 0.85, 1])
-  /* when the film ends it dissolves into the still backdrop */
-  const backO = useTransform(p, [FILM_END, FILM_END + 0.06], [0, 1])
-  const backS = useTransform(p, [FILM_END - 0.02, 1], [1.08, 1])
+  /* the film lands exactly on the backdrop picture; the full-quality still takes over invisibly */
+  const backO = useTransform(p, [FILM_END - 0.01, FILM_END], [0, 1])
 
   return (
     <section className="cine" id="top" ref={ref} aria-label="LUMÈ — The Art of Bloom">
       <h1 className="sr-only">LUMÈ — Let your beauty unfold</h1>
       <motion.div className="cine-sticky" initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : {}} transition={{ duration: 1.6, ease: EASE }}>
         <div className="cine-bg" aria-hidden />
-        <motion.div className="cine-film-wrap" style={{ scale: filmScale }}><Film p={p} wide={wide} /></motion.div>
-        <motion.div className="cine-backdrop" style={{ opacity: backO, scale: backS }} aria-hidden />
+        <motion.div className="cine-film-wrap" style={{ scale: filmScale }}>
+          <Film p={p} wide={wide} />
+          {/* same box and crop as the film, so the swap to the full-quality still is invisible */}
+          {wide && <motion.div className="cine-backdrop" style={{ opacity: backO }} aria-hidden />}
+        </motion.div>
         <motion.i className="cine-veil" style={{ opacity: veil }} aria-hidden />
 
         {/* chapter copy */}
         <div className="cine-copy-layer">
-          <Chapter p={p} i={0}><p className="cine-line">A ritual born<br />from nature.</p></Chapter>
-          <Chapter p={p} i={1} className="glass-panel">
-            <p className="cine-brand">LUMÈ</p>
-            <p className="cine-product">Peptide Cloud Cream</p>
-            <p className="cine-sub">A softer kind of perfection.</p>
-            <Btn to="/product/cloud-peptide-cream" variant="ghost">Discover</Btn>
-          </Chapter>
-          <Chapter p={p} i={2}><p className="cine-line">Silky by nature.<br />Beautiful by design.</p></Chapter>
-          <Chapter p={p} i={3}>
-            <p className="cine-line">Inspired by nature.<br />Created for your ritual.</p>
-            <ul className="cine-notes">
-              <li><span className="glass-dot">✧</span>Hydrating formula</li>
-              <li><span className="glass-dot">✦</span>Radiant glow</li>
-              <li><span className="glass-dot">❀</span>All skin types</li>
-            </ul>
-          </Chapter>
-          <Chapter p={p} i={4}><p className="cine-line">And beauty<br />finds its place.</p></Chapter>
-          <Chapter p={p} i={5} className="cine-final">
-            <h2 className="cine-title">Let your beauty <em>unfold.</em></h2>
-            <p className="cine-sub">Discover the LUMÈ collection — clean, sensorial skincare and colour, composed in Paris.</p>
+          {CHAPTERS.slice(0, -1).map((_, i) => <Chapter key={i} p={p} i={i} />)}
+          <Chapter p={p} i={CHAPTERS.length - 1}>
             <div className="hero-ctas">
               <Btn to="/shop">Explore the collection</Btn>
               <Btn variant="ghost" onClick={() => playCurtain('The Rituals', () => jumpToId('rituals'))}>Find your ritual</Btn>
