@@ -1724,3 +1724,7 @@ small, .small, .rating, .footnote, .muted, .crumbs, .tcard small, .artist-role, 
 }
 .cine-veil { background: linear-gradient(90deg, rgba(252, 232, 231, 0.9) 0%, rgba(252, 232, 231, 0.74) 30%, rgba(252, 232, 231, 0.24) 50%, rgba(252, 232, 231, 0) 64%); }
 @media (max-width: 860px) { .cine-veil { background: linear-gradient(180deg, rgba(252, 232, 231, 0.94) 0%, rgba(252, 232, 231, 0.8) 30%, rgba(252, 232, 231, 0) 46%); } }
+
+/* ═════════ No visible scrollbars anywhere (scrolling still works) ═════════ */
+html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none; width: 0; height: 0; }
