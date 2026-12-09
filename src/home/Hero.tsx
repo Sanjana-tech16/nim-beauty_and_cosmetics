@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
 import { img } from '../data'
 import { jumpToId } from '../store'
@@ -17,7 +18,7 @@ const FILM_END = 0.9 // the film's last frame is the backdrop itself; the rest o
 
 const CHAPTERS = [
   { n: '01', name: 'The Reveal', from: 0, to: 0.1, title: <>A ritual born <em>from nature.</em></>, sub: 'Petals, dew and soft light — where every LUMÈ ritual begins.' },
-  { n: '02', name: 'The Unveiling', from: 0.1, to: 0.2, title: <>A softer kind <em>of perfection.</em></>, sub: 'LUMÈ Peptide Cloud Cream, beneath a rose-gold lid.' },
+  { n: '02', name: 'The Unveiling', from: 0.1, to: 0.2, title: <>A softer kind <em>of perfection.</em></>, sub: 'LUMÈ Cloud Peptide Cream, beneath a rose-gold lid.' },
   { n: '03', name: 'The Texture', from: 0.2, to: 0.33, title: <>Silky <em>by nature.</em></>, sub: 'A weightless cream that melts into skin and leaves it soft.' },
   { n: '04', name: 'The Essence', from: 0.33, to: 0.43, title: <>Inspired <em>by nature.</em></>, sub: 'Hydrating, radiant and kind to every skin type.' },
   { n: '05', name: 'The Return', from: 0.43, to: 0.66, title: <>And beauty <em>finds its place.</em></>, sub: 'A quiet ritual that settles into your everyday.' },
@@ -147,37 +148,53 @@ export function Hero({ ready }: { ready: boolean }) {
   )
 }
 
-/* ───────── Seven product photos fan out as you scroll, with real petals falling behind ───────── */
+/* ───────── Seven product photos gather into one touching arc, the signature jar at its heart ─────────
+   x is a % of each card's own width, so neighbours meet edge to edge at every screen size. The
+   centre card is the main product: larger, on top, with a soft glow and a caption. */
 const FAN = [
-  { src: 'p-oil', r: -18, x: -339, y: 26 },
-  { src: 'p-serum', r: -12, x: -226, y: 10 },
-  { src: 'p-palette', r: -6, x: -113, y: 2 },
-  { src: 'lume-jar', r: 0, x: 0, y: -4 },
-  { src: 'p-lipstick', r: 6, x: 113, y: 2 },
-  { src: 'p-parfum', r: 12, x: 226, y: 10 },
-  { src: 'n-red', r: 18, x: 339, y: 26 },
+  { src: 'p-oil', r: -15, x: -290, y: 26 },
+  { src: 'p-serum', r: -10, x: -197, y: 11 },
+  { src: 'p-palette', r: -5, x: -103, y: 3 },
+  { src: 'lume-jar', r: 0, x: 0, y: -6 },
+  { src: 'p-lipstick', r: 5, x: 103, y: 3 },
+  { src: 'p-parfum', r: 10, x: 197, y: 11 },
+  { src: 'n-red', r: 15, x: 290, y: 26 },
 ]
 const MID = 3
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 function FanCard({ c, i, p }: { c: (typeof FAN)[number]; i: number; p: MotionValue<number> }) {
-  const rotate = useTransform(p, [0, 1], [(i - MID) * 1.5, c.r])
-  const x = useTransform(p, [0, 1], ['0%', `${c.x}%`])
-  const y = useTransform(p, [0, 1], ['0%', `${c.y}%`])
+  const hero = i === MID
+  // the outer cards travel a little later than the inner ones, so the arc unfolds from the centre
+  const d = Math.abs(i - MID) * 0.06
+  const t = useTransform(p, (v) => easeInOut(clamp((v - d) / (1 - d))))
+  const rotate = useTransform(t, [0, 1], [0, c.r])
+  const x = useTransform(t, [0, 1], ['0%', `${c.x}%`])
+  const y = useTransform(t, [0, 1], ['8%', `${c.y}%`])
+  const scale = useTransform(t, [0, 1], hero ? [1, 1.22] : [0.94, 1])
   return (
-    <motion.figure className="fan-card" style={{ rotate, x, y, zIndex: 10 - Math.abs(i - MID) }}>
-      <img src={img(c.src)} alt="" loading="lazy" />
+    <motion.figure className={`fan-card${hero ? ' is-hero' : ''}`} style={{ rotate, x, y, scale, zIndex: 10 - Math.abs(i - MID) }}>
+      <img src={img(c.src)} alt={hero ? 'LUMÈ Cloud Peptide Cream' : ''} loading="lazy" />
     </motion.figure>
   )
 }
 export function Fan() {
   const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.9', 'center 0.55'] })
-  const p = useSpring(scrollYProgress, { stiffness: 70, damping: 20 })
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.95', 'center 0.55'] })
+  // a soft, slightly heavy spring: the cards glide into place and settle without bounce
+  const p = useSpring(scrollYProgress, { stiffness: 45, damping: 22, mass: 0.9, restDelta: 0.0005 })
+  const capO = useTransform(p, [0.75, 1], [0, 1])
+  const capY = useTransform(p, [0.75, 1], [14, 0])
   return (
     <section className="fan section" ref={ref}>
       <RealPetals count={22} />
       <div className="fan-stage">
+        <i className="fan-glow" aria-hidden />
         {FAN.map((c, i) => <FanCard key={c.src} c={c} i={i} p={p} />)}
       </div>
+      <motion.p className="fan-caption" style={{ opacity: capO, y: capY }}>
+        <span>The signature</span>
+        <Link to="/product/cloud-peptide-cream">LUMÈ Cloud Peptide Cream →</Link>
+      </motion.p>
     </section>
   )
 }
