@@ -264,11 +264,46 @@ export const categories = [
 export const perks = ['Complimentary shipping over $60', 'Vegan & cruelty-free', 'Refillable glass', 'Two free samples with every order', '30-day returns', 'Dermatologist tested', 'Carbon-neutral delivery']
 
 export const rituals = [
-  { n: '01', name: 'Morning Dew', time: '4 min', img: 'f-mirror', text: 'Essence, serum, cream. Three light layers that wake the skin without weighing it down.', steps: ['Glass Skin Essence', 'Rose Dew Serum', 'Cloud Peptide Cream'] },
-  { n: '02', name: 'Evening Unwind', time: '7 min', img: 'f-glass', text: 'A slow double cleanse and an oil massage to close the day.', steps: ['Velvet Petal Balm', 'Midnight Renewal Oil'] },
-  { n: '03', name: 'Weekly Reset', time: '20 min', img: 'f-facial', text: 'A studio-style mask and facial massage for the quietest evening of your week.', steps: ['Velvet Petal Balm', 'Cloud Peptide Cream'] },
-  { n: '04', name: 'Five-Minute Glow', time: '5 min', img: 'f-glow', text: 'Bronze, blush, highlight. The backstage routine our artists actually use.', steps: ['Lumière Glow Kit', 'Satin Bloom Lipstick'] },
-  { n: '05', name: 'Golden Hour', time: '3 min', img: 'f-drop', text: 'Body oil on damp skin and one mist of amber. Done before the towel is dry.', steps: ['Golden Hour Body Oil', 'Ambre Soleil'] },
+  {
+    n: '01', name: 'Morning Dew', time: '4 min', img: 'f-mirror', text: 'Three light layers that wake the skin without weighing it down.',
+    steps: [
+      { t: 'Glass Skin Essence', how: 'Press two drops into skin that is still damp from washing. It lays down the first, invisible layer of water.' },
+      { t: 'Rose Dew Serum', how: 'Smooth three drops upward from the jaw and wait thirty seconds while it settles in.' },
+      { t: 'Cloud Peptide Cream', how: 'Warm a pea-sized amount between your fingertips and press it in to seal every layer beneath.' },
+    ],
+  },
+  {
+    n: '02', name: 'Evening Unwind', time: '7 min', img: 'f-glass', text: 'A slow double cleanse and an oil massage to close the day.',
+    steps: [
+      { t: 'Velvet Petal Balm', how: 'Massage onto dry skin. The balm melts make-up and sunscreen, then turns milky with a splash of warm water.' },
+      { t: 'A second, gentle cleanse', how: 'Rinse, then wash once more so the skin is clean enough to drink in what follows.' },
+      { t: 'Midnight Renewal Oil', how: 'Four drops, pressed in with slow upward strokes. Breathe out. The day is done.' },
+    ],
+  },
+  {
+    n: '03', name: 'Weekly Reset', time: '20 min', img: 'f-facial', text: 'A studio-style mask and facial massage for the quietest evening of your week.',
+    steps: [
+      { t: 'Cleanse', how: 'Begin with the Velvet Petal Balm, exactly as in your evening ritual.' },
+      { t: 'The ten-minute mask', how: 'Spread Cloud Peptide Cream in a generous layer and leave it to soak in like a mask.' },
+      { t: 'Facial massage', how: 'Press the remainder in with long strokes from the centre of the face outward, to soften and de-puff.' },
+    ],
+  },
+  {
+    n: '04', name: 'Five-Minute Glow', time: '5 min', img: 'f-glow', text: 'Bronze, blush, highlight. The backstage routine our artists actually use.',
+    steps: [
+      { t: 'Warmth', how: 'Sweep the bronzer from the Lumière Glow Kit across the temples and under the cheekbones.' },
+      { t: 'Flush', how: 'Tap blush onto the apples of the cheeks and blend upward towards the bronzer.' },
+      { t: 'Satin Bloom Lipstick', how: 'Dab it on with a fingertip for a soft stain that looks like your lips, only better.' },
+    ],
+  },
+  {
+    n: '05', name: 'Golden Hour', time: '3 min', img: 'f-drop', text: 'Body oil and one mist of amber, done before the towel is dry.',
+    steps: [
+      { t: 'Golden Hour Body Oil', how: 'Smooth it over skin that is still wet from the shower. The water helps it spread and sink in.' },
+      { t: 'Pat, never rub', how: 'Press the towel gently, so the oil stays behind as a soft, golden sheen.' },
+      { t: 'Ambre Soleil', how: 'One mist at the pulse points. Warm, quiet, and close to the skin all day.' },
+    ],
+  },
 ]
 
 export const journey = [

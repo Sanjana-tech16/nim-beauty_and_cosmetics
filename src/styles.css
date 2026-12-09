@@ -1521,3 +1521,36 @@ small, .small, .rating, .footnote, .muted, .crumbs, .tcard small, .artist-role, 
 .fan-card { width: clamp(80px, 10.5vw, 168px); }
 @media (max-width: 560px) { .fan-card { width: 46px; border-radius: 9px; } }
 @media (max-width: 560px) { .fan-card { width: 41px; } }
+
+/* ═════════════════ Rituals — scroll story ═════════════════ */
+.rstory { position: relative; background: linear-gradient(180deg, var(--ivory), #f8eaf0 18%, #f7e4e8 50%, #f8eaf0 82%, var(--ivory)); }
+.rstory-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; overflow: hidden; }
+.rstory-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 110px); align-items: center; width: 100%; padding-top: 60px; }
+.rstory-media { position: relative; height: min(72vh, 640px); border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(90, 30, 51, 0.45); background: #f3dce5; }
+.rstory-img { position: absolute; inset: 0; margin: 0; }
+.rstory-img img { width: 100%; height: 100%; object-fit: cover; }
+.rstory-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(53, 22, 47, 0) 55%, rgba(53, 22, 47, 0.45)); pointer-events: none; }
+.rstory-num { position: absolute; left: 28px; bottom: 18px; z-index: 2; font-size: clamp(64px, 7vw, 110px) !important; font-weight: 300; line-height: 1; color: #fff7f3; letter-spacing: -0.04em; }
+.rstory-time { position: absolute; top: 22px; right: 22px; z-index: 2; font-size: 12px; color: var(--ink); }
+.rstory-text .eyebrow { margin-bottom: 18px; }
+.rstory-name { margin: 0 0 12px; font-size: clamp(38px, 4.2vw, 66px) !important; font-weight: 500 !important; line-height: 1.02 !important; letter-spacing: -0.025em; color: var(--ink); }
+.rstory-lede { margin: 0 0 30px; max-width: 46ch; color: var(--muted); }
+.rstory-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: s; }
+.rstory-steps li { display: grid; grid-template-columns: 38px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid rgba(90, 30, 51, 0.12); opacity: 0.22; transform: translateX(14px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.rstory-steps li.on { opacity: 1; transform: none; }
+.rstory-steps li i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-style: normal; font-size: 13px; color: var(--maroon); border: 1px solid rgba(90, 30, 51, 0.3); transition: background 0.6s, color 0.6s; }
+.rstory-steps li.on i { background: var(--maroon); color: var(--ivory); border-color: var(--maroon); }
+.rstory-steps b { display: block; font-size: 17px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+.rstory-steps p { margin: 0; color: var(--muted); line-height: 1.55; }
+@media (max-width: 860px) {
+  .rstory-grid { grid-template-columns: 1fr; gap: 18px; padding-top: 70px; }
+  .rstory-media { height: 30vh; border-radius: 20px; }
+  .rstory-num { font-size: 52px !important; left: 18px; bottom: 10px; }
+  .rstory-text .eyebrow { margin-bottom: 8px; }
+  .rstory-name { font-size: 30px !important; margin-bottom: 6px; }
+  .rstory-lede { margin-bottom: 10px; font-size: 14px !important; }
+  .rstory-steps li { padding: 9px 0; gap: 12px; grid-template-columns: 28px 1fr; }
+  .rstory-steps li i { width: 26px; height: 26px; font-size: 11px; }
+  .rstory-steps b { font-size: 15px; margin-bottom: 2px; }
+  .rstory-steps p { font-size: 13px !important; line-height: 1.45; }
+}
