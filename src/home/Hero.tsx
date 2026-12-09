@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
 import { img } from '../data'
 import { jumpToId } from '../store'
@@ -218,7 +218,7 @@ export function Hero({ ready }: { ready: boolean }) {
             <h2 className="cine-title">Let your beauty <em>unfold.</em></h2>
             <p className="cine-sub">Discover the LUMÈ collection — clean, sensorial skincare and colour, composed in Paris.</p>
             <div className="hero-ctas">
-              <Btn to="/shop">Shop the collection</Btn>
+              <Btn to="/shop">Explore the collection</Btn>
               <Btn variant="ghost" onClick={() => playCurtain('The Rituals', () => jumpToId('rituals'))}>Find your ritual</Btn>
             </div>
           </Chapter>

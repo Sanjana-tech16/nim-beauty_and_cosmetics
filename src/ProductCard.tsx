@@ -5,7 +5,7 @@ import { useStore } from './store'
 import { EASE, Icon, spot, Stars } from './ui'
 
 export function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
-  const { wishlist, toggleWish, setQuick, add } = useStore()
+  const { wishlist, toggleWish, setQuick } = useStore()
   const wished = wishlist.includes(p.id)
   return (
     <motion.article
@@ -28,7 +28,7 @@ export function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
       </motion.button>
       <div className="pcard-actions">
         <button onClick={() => setQuick(p)}>{Icon.eye} Quick view</button>
-        <button onClick={() => add(p.id, 1, p.shades?.[0].name)}>{Icon.plus} Add</button>
+        <Link to={`/product/${p.id}`}>View details</Link>
       </div>
       <div className="pcard-info">
         <div>

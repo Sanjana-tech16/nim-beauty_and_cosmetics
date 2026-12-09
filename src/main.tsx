@@ -9,9 +9,9 @@ import '@fontsource/instrument-serif/400.css'
 import '@fontsource/instrument-serif/400-italic.css'
 import './styles.css'
 import { scroller, StoreProvider } from './store'
-import { CartDrawer, Footer, Navbar, Preloader, QuickView, RouteCurtain, SearchPanel } from './shell'
+import { Footer, Navbar, Preloader, QuickView, RouteCurtain, SearchPanel } from './shell'
 import Home from './pages/Home'
-import { Checkout, ProductPage, Shop } from './pages/Store'
+import { ProductPage, Shop } from './pages/Store'
 
 function App() {
   const [ready, setReady] = useState(false)
@@ -40,12 +40,10 @@ function App() {
           <Route path="/" element={<Home ready={ready} />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/product/:id" element={<ProductPage />} />
-          <Route path="/checkout" element={<Checkout />} />
           <Route path="*" element={<Home ready={ready} />} />
         </Routes>
       </AnimatePresence>
       <Footer />
-      <CartDrawer />
       <QuickView />
       <SearchPanel />
       <RouteCurtain />

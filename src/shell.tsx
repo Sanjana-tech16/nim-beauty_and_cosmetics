@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { AnimatePresence, motion, useScroll, useSpring, useMotionValueEvent, useTransform, animate } from 'motion/react'
+import { AnimatePresence, motion, useScroll, useSpring, useMotionValueEvent, animate } from 'motion/react'
 import { BRAND, CONTACT, getProduct, img, money, products, type Product } from './data'
 import { jumpToId, scroller, scrollToId, useStore } from './store'
-import { Btn, EASE, Icon, Magnetic, Scramble, Stars } from './ui'
+import { Btn, EASE, Icon, Scramble } from './ui'
 
 /* ───────── Preloader: 0→100 counter, then a curved curtain lifts away ───────── */
 export function Preloader({ onLift, onDone }: { onLift: () => void; onDone: () => void }) {
@@ -79,7 +79,7 @@ const NAV = [
 const CURTAIN: Record<string, string> = { Philosophy: 'Our Philosophy', Rituals: 'The Rituals', Atelier: 'The Atelier', Ingredients: 'The Source', Sustainability: 'Glass for Life' }
 const sectionLabel = (label: string) => CURTAIN[label] ?? label
 export function Navbar() {
-  const { count, setCartOpen, setSearchOpen, wishlist } = useStore()
+  const { setSearchOpen, wishlist } = useStore()
   const { scrollY } = useScroll()
   const [solid, setSolid] = useState(false)
   const [hidden, setHidden] = useState(false)
@@ -109,15 +109,7 @@ export function Navbar() {
           </nav>
           <div className="nav-actions">
             <button onClick={() => setSearchOpen(true)} aria-label="Search">{Icon.search}</button>
-            <button className="hide-sm" aria-label={`Wishlist, ${wishlist.length} items`} onClick={() => nav('/shop?wish=1')}>{Icon.heart}{wishlist.length > 0 && <span className="dot-count small">{wishlist.length}</span>}</button>
-            <Magnetic strength={0.4}>
-              <button className="nav-bag" onClick={() => setCartOpen(true)} aria-label={`Bag, ${count} items`}>
-                {Icon.bag}
-                <AnimatePresence mode="popLayout">
-                  {count > 0 && <motion.span key={count} className="dot-count" initial={{ scale: 0, y: 6 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0 }} transition={{ type: 'spring', stiffness: 520, damping: 16 }}>{count}</motion.span>}
-                </AnimatePresence>
-              </button>
-            </Magnetic>
+            <button aria-label={`Wishlist, ${wishlist.length} items`} onClick={() => nav('/shop?wish=1')}>{Icon.heart}{wishlist.length > 0 && <span className="dot-count small">{wishlist.length}</span>}</button>
           </div>
         </div>
       </motion.header>
@@ -136,74 +128,9 @@ export function Navbar() {
   )
 }
 
-/* ───────── Cart drawer ───────── */
-export function CartDrawer() {
-  const { cart, cartOpen, setCartOpen, setQty, subtotal, count } = useStore()
-  const nav = useNavigate()
-  const free = 60
-  return (
-    <AnimatePresence>
-      {cartOpen && (
-        <>
-          <motion.div className="scrim" onClick={() => setCartOpen(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
-          <motion.aside className="drawer" role="dialog" aria-label="Your bag" initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ duration: 0.75, ease: EASE }}>
-            <div className="drawer-head">
-              <h3>Your bag <sup>{count}</sup></h3>
-              <button onClick={() => setCartOpen(false)} aria-label="Close bag">{Icon.close}</button>
-            </div>
-            <div className="ship-meter">
-              <p>{subtotal >= free ? 'You have unlocked complimentary shipping.' : <>You are <b>{money(free - subtotal)}</b> away from complimentary shipping.</>}</p>
-              <i><motion.b animate={{ scaleX: Math.min(1, subtotal / free) }} transition={{ duration: 0.8, ease: EASE }} /></i>
-            </div>
-            <div className="drawer-body" data-lenis-prevent>
-              {cart.length === 0 && (
-                <div className="empty">
-                  <p className="display-sm">Your bag is <em>empty</em>.</p>
-                  <p>Begin with the cream everyone keeps reordering.</p>
-                  <Btn to="/product/cloud-peptide-cream" onClick={() => setCartOpen(false)}>Discover the icon</Btn>
-                </div>
-              )}
-              <AnimatePresence initial={false}>
-                {cart.map((l, i) => {
-                  const p = getProduct(l.id)!
-                  return (
-                    <motion.div layout key={l.id} className="line" initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0, transition: { delay: 0.2 + i * 0.05, ease: EASE, duration: 0.6 } }} exit={{ opacity: 0, x: 60, height: 0, marginBottom: 0, paddingBottom: 0 }}>
-                      <img src={img(p.img)} alt="" />
-                      <div>
-                        <Link to={`/product/${p.id}`} onClick={() => setCartOpen(false)}>{p.name}</Link>
-                        <small>{l.shade ?? p.kind} · {p.size}</small>
-                        <div className="qty">
-                          <button onClick={() => setQty(l.id, l.qty - 1)} aria-label="Decrease">{Icon.minus}</button>
-                          <span>{l.qty}</span>
-                          <button onClick={() => setQty(l.id, l.qty + 1)} aria-label="Increase">{Icon.plus}</button>
-                        </div>
-                      </div>
-                      <div className="line-end">
-                        <b>{money(p.price * l.qty)}</b>
-                        <button onClick={() => setQty(l.id, 0)}>Remove</button>
-                      </div>
-                    </motion.div>
-                  )
-                })}
-              </AnimatePresence>
-            </div>
-            {cart.length > 0 && (
-              <div className="drawer-foot">
-                <div className="row"><span>Subtotal</span><b>{money(subtotal)}</b></div>
-                <p className="muted">Taxes and shipping calculated at checkout. Two samples added free.</p>
-                <Btn className="wide" onClick={() => { setCartOpen(false); nav('/checkout') }}>Checkout</Btn>
-              </div>
-            )}
-          </motion.aside>
-        </>
-      )}
-    </AnimatePresence>
-  )
-}
-
 /* ───────── Quick view: rises in ───────── */
 export function QuickView() {
-  const { quick, setQuick, add } = useStore()
+  const { quick, setQuick } = useStore()
   const [shade, setShade] = useState<string | undefined>()
   useEffect(() => setShade(quick?.shades?.[0].name), [quick])
   return (
@@ -220,8 +147,7 @@ export function QuickView() {
               <p>{quick.description}</p>
               {quick.shades && <Shades shades={quick.shades} value={shade} onChange={setShade} />}
               <div className="quick-actions">
-                <Btn onClick={() => add(quick.id, 1, shade)}>Add to bag</Btn>
-                <Link className="text-link" to={`/product/${quick.id}`} onClick={() => setQuick(null)}>Full details</Link>
+                <Btn to={`/product/${quick.id}`} onClick={() => setQuick(null)}>View full details</Btn>
               </div>
             </div>
           </motion.div>

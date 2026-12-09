@@ -36,7 +36,7 @@ function CategoryStory({ c, i }: { c: (typeof categories)[number]; i: number }) 
           <h3>{c.name}</h3>
           <p>{c.line}</p>
         </span>
-        <span className="ed-link">Shop {c.count} products <b>→</b></span>
+        <span className="ed-link">Explore {c.count} products <b>→</b></span>
       </figcaption>
     </Link>
   )

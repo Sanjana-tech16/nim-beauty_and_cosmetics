@@ -1628,3 +1628,13 @@ small, .small, .rating, .footnote, .muted, .crumbs, .tcard small, .artist-role, 
   .closing { min-height: 70vh; }
 }
 .standard .display em, .standard .display .em, .standard .display i { color: #f3c7b5 !important; -webkit-text-fill-color: #f3c7b5; background: none; }
+
+/* display-only catalogue: view links instead of purchase buttons */
+.pcard-actions a { flex: 1; height: 42px; border-radius: 99px; background: rgba(90, 30, 51, 0.92); color: var(--ivory); backdrop-filter: blur(10px); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; transition: background 0.3s; }
+.pcard-actions a:hover { background: var(--maroon); }
+.save-btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 26px; border-radius: 99px; border: 1px solid rgba(90, 30, 51, 0.3); color: var(--maroon); font-size: 14px; transition: background 0.4s, color 0.4s, border-color 0.4s; }
+.save-btn svg { width: 18px; height: 18px; }
+.save-btn:hover { border-color: var(--maroon); }
+.save-btn.on { background: var(--maroon); color: var(--ivory); border-color: var(--maroon); }
+.save-btn.on svg { fill: currentColor; }
+.quick-actions .btn { margin-top: 6px; }
