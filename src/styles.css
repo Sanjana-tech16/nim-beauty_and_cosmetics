@@ -1685,3 +1685,21 @@ small, .small, .rating, .footnote, .muted, .crumbs, .tcard small, .artist-role, 
   .cine-veil { background: linear-gradient(180deg, rgba(255, 247, 245, 0.96) 0%, rgba(255, 247, 245, 0.85) 30%, rgba(255, 247, 245, 0) 44%); }
 }
 @media (min-width: 861px) { .cine-final .cine-sub { max-width: 26em; } }
+
+/* ═════════ Hero film, pink "Journey of Timeless Beauty" theme ═════════ */
+.cine { background: #f5d2d3; }
+.cine-bg { background: linear-gradient(180deg, #f9dedd, #f1c6c9); }
+.cine-backdrop { position: absolute; inset: 0; z-index: 0; background: url(/hero/backdrop.webp) center / cover no-repeat; will-change: opacity, transform; transform-origin: 70% 60%; }
+.cine-veil { background: linear-gradient(90deg, rgba(252, 232, 231, 0.82) 0%, rgba(252, 232, 231, 0.6) 28%, rgba(252, 232, 231, 0.18) 48%, rgba(252, 232, 231, 0) 62%); }
+.cine-tag { color: #b25f78; }
+.cine-line, .cine-brand, .cine-title { color: #7c2f45; }
+.cine-product, .cine-sub, .cine-notes li { color: #9a5a6b; }
+.cine-title em { background: none; color: #b0607a; -webkit-text-fill-color: currentColor; font-style: italic; }
+.glass-panel { background: rgba(255, 240, 240, 0.42); border-color: rgba(255, 255, 255, 0.75); }
+@media (min-width: 861px) { .cine-film-wrap { -webkit-mask-image: none; mask-image: none; } }
+@media (max-width: 860px) {
+  .cine-backdrop { background-position: 72% center; }
+  .cine-veil { background: linear-gradient(180deg, rgba(252, 232, 231, 0.94) 0%, rgba(252, 232, 231, 0.8) 30%, rgba(252, 232, 231, 0) 46%); }
+}
+.cine-product, .cine-sub, .cine-notes li { color: #87404f; }
+.cine-notes li { font-weight: 500; }

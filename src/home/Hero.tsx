@@ -6,20 +6,21 @@ import { playCurtain } from '../shell'
 import { Btn, EASE } from '../ui'
 import { RealPetals } from '../effects'
 
-/* ═════════════════ The Art of Bloom — a scroll-scrubbed hero film ═════════════════
-   One continuous film (rose → jar → the lid lifts → petals and dew → signature shot), cut into
-   frames and drawn on a canvas. Scroll progress picks the frame, so the film plays forward as
-   you scroll down and rewinds as you scroll up. Chapter copy fades in over each moment. */
+/* ═════════════════ The Journey of Timeless Beauty — a scroll-scrubbed hero film ═════════════════
+   One continuous film in two takes (the rose → the jar's rose-gold lid lifts → the cream swirl →
+   a droplet on the water → petals return → the signature jar), cut into frames and drawn on a
+   canvas. Scroll progress picks the frame, so it plays forward as you scroll down and rewinds as
+   you scroll up. When the film ends it dissolves into the still backdrop for the closing copy. */
 
-const FRAMES = 163
-const FILM_END = 0.9 // the last 10% of the scroll holds the final frame for the closing copy
+const FRAMES = 256 // 16 frames a second over the 16-second film
+const FILM_END = 0.82 // after this the film dissolves into the backdrop for the closing copy
 
 const CHAPTERS = [
-  { n: '01', name: 'The Bloom', from: 0, to: 0.16 },
-  { n: '02', name: 'The Reveal', from: 0.16, to: 0.3 },
-  { n: '03', name: 'The Unveiling', from: 0.3, to: 0.5 },
-  { n: '04', name: 'The Essence', from: 0.5, to: 0.7 },
-  { n: '05', name: 'The Return', from: 0.7, to: 0.86 },
+  { n: '01', name: 'The Reveal', from: 0, to: 0.15 },
+  { n: '02', name: 'The Unveiling', from: 0.15, to: 0.3 },
+  { n: '03', name: 'The Texture', from: 0.3, to: 0.44 },
+  { n: '04', name: 'The Essence', from: 0.44, to: 0.6 },
+  { n: '05', name: 'The Return', from: 0.6, to: 0.84 },
   { n: '06', name: 'The Signature', from: 0.86, to: 1 },
 ]
 
@@ -65,8 +66,8 @@ function Film({ p, wide }: { p: MotionValue<number>; wide: boolean }) {
       const im = frames[i]!, W = c.width, H = c.height
       const s = Math.max(W / im.naturalWidth, H / im.naturalHeight)
       const w = im.naturalWidth * s, h = im.naturalHeight * s
-      // on narrow screens only a slice of the frame fits: follow the rose early on, then the jar
-      const fx = wide ? 0.5 : 0.5 + 0.1 * clamp((i - 30) / 40)
+      // on narrow screens only a slice of the frame fits: keep the rose and the jar in view
+      const fx = wide ? 0.5 : 0.56
       ctx.drawImage(im, clamp(W / 2 - w * fx, W - w, 0), (H - h) / 2, w, h)
       drawn = i
     }
@@ -111,29 +112,31 @@ export function Hero({ ready }: { ready: boolean }) {
   /* a slow push-in over the whole film, and the soft veil behind the copy deepens for the finale */
   const filmScale = useTransform(p, [0, FILM_END, 1], [1.06, 1, 1])
   const veil = useTransform(p, [0, 0.8, 0.92], [0.85, 0.85, 1])
-  /* for the signature the film glides right, leaving the left side clean for the headline */
-  const filmX = useTransform(p, [0.82, 0.95], ['0vw', wide ? '11vw' : '0vw'])
+  /* when the film ends it dissolves into the still backdrop */
+  const backO = useTransform(p, [FILM_END, FILM_END + 0.06], [0, 1])
+  const backS = useTransform(p, [FILM_END - 0.02, 1], [1.08, 1])
 
   return (
     <section className="cine" id="top" ref={ref} aria-label="LUMÈ — The Art of Bloom">
       <h1 className="sr-only">LUMÈ — Let your beauty unfold</h1>
       <motion.div className="cine-sticky" initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : {}} transition={{ duration: 1.6, ease: EASE }}>
         <div className="cine-bg" aria-hidden />
-        <motion.div className="cine-film-wrap" style={{ scale: filmScale, x: filmX }}><Film p={p} wide={wide} /></motion.div>
+        <motion.div className="cine-film-wrap" style={{ scale: filmScale }}><Film p={p} wide={wide} /></motion.div>
+        <motion.div className="cine-backdrop" style={{ opacity: backO, scale: backS }} aria-hidden />
         <motion.i className="cine-veil" style={{ opacity: veil }} aria-hidden />
 
         {/* chapter copy */}
         <div className="cine-copy-layer">
-          <Chapter p={p} i={0}><p className="cine-line">Before beauty<br />unfolds…</p></Chapter>
-          <Chapter p={p} i={1}><p className="cine-line">A ritual born<br />from nature.</p></Chapter>
-          <Chapter p={p} i={2} className="glass-panel">
+          <Chapter p={p} i={0}><p className="cine-line">A ritual born<br />from nature.</p></Chapter>
+          <Chapter p={p} i={1} className="glass-panel">
             <p className="cine-brand">LUMÈ</p>
             <p className="cine-product">Peptide Cloud Cream</p>
             <p className="cine-sub">A softer kind of perfection.</p>
             <Btn to="/product/cloud-peptide-cream" variant="ghost">Discover</Btn>
           </Chapter>
+          <Chapter p={p} i={2}><p className="cine-line">Silky by nature.<br />Beautiful by design.</p></Chapter>
           <Chapter p={p} i={3}>
-            <p className="cine-line">Silky by nature.<br />Beautiful by design.</p>
+            <p className="cine-line">Inspired by nature.<br />Created for your ritual.</p>
             <ul className="cine-notes">
               <li><span className="glass-dot">✧</span>Hydrating formula</li>
               <li><span className="glass-dot">✦</span>Radiant glow</li>
