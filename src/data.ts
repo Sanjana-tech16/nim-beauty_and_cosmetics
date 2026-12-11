@@ -39,7 +39,7 @@ export const products: Product[] = [
     howTo: 'Warm a pearl-sized amount between fingertips. Press into face and neck, morning and night, as the last step of your ritual.',
   },
   {
-    id: 'rose-dew-serum', name: 'Rose Dew Radiance Serum', category: 'Skincare', kind: 'Serum', price: 84, rating: 4.8, reviews: 1932,
+    id: 'rose-dew-serum', name: 'Rose Dew Serum', category: 'Skincare', kind: 'Serum', price: 84, rating: 4.8, reviews: 1932,
     badge: 'New', img: 'p-serum', img2: 'f-drop', size: '30 ml', bestseller: true,
     short: 'A dewy, golden serum for bounce and brightness.',
     description: 'A silky concentrate that sinks in on contact. Layer it under cream for the kind of glow that looks like a full night of sleep.',
@@ -71,10 +71,10 @@ export const products: Product[] = [
     howTo: 'Pat a coin-sized amount into damp skin after cleansing. Layer twice on dry days.',
   },
   {
-    id: 'satin-bloom-lipstick', name: 'Satin Bloom Lipstick', category: 'Makeup', kind: 'Lip colour', price: 34, rating: 4.9, reviews: 4120,
+    id: 'satin-bloom-lipstick', name: 'Matte Lipstick', category: 'Makeup', kind: 'Lip colour', price: 34, rating: 4.9, reviews: 4120,
     badge: 'Bestseller', img: 'p-lipstick', img2: 'p-lip-smear', size: '3.5 g', bestseller: true,
-    short: 'One-swipe satin colour with a balm-soft glide.',
-    description: 'Rich pigment in a cushiony satin finish. Housed in a weighted, brushed-metal case that closes with a quiet click.',
+    short: 'One-swipe matte colour with a balm-soft glide.',
+    description: 'Rich pigment in a soft, velvet-matte finish. Housed in a weighted, brushed-metal case that closes with a quiet click.',
     notes: ['Rose wax', 'Jojoba esters', 'Vitamin E'],
     howTo: 'Apply straight from the bullet, starting at the centre of the lips. Blot once for a soft stain.',
     shades: [
@@ -88,10 +88,10 @@ export const products: Product[] = [
     short: 'Three sheer tints for every kind of day.',
     description: 'A wardrobe of barely-there colour: one nude, one rose, one warm brick. Sheer enough to apply without a mirror.',
     notes: ['Hyaluronic spheres', 'Camellia oil', 'Rose extract'],
-    howTo: 'Swipe on bare lips or layer over Satin Bloom Lipstick for extra dimension.',
+    howTo: 'Swipe on bare lips or layer over Matte Lipstick for extra dimension.',
   },
   {
-    id: 'soft-focus-palette', name: 'Soft Focus Eye Palette', category: 'Makeup', kind: 'Eye palette', price: 58, rating: 4.8, reviews: 1543,
+    id: 'soft-focus-palette', name: 'Soft Eye Palette', category: 'Makeup', kind: 'Eye palette', price: 58, rating: 4.8, reviews: 1543,
     img: 'p-palette', img2: 'p-palette-2', size: '12 × 1.2 g', bestseller: true,
     short: 'Twelve blurred mattes and candlelit shimmers.',
     description: 'A palette built around skin tones, not trends. Buttery mattes blend in seconds; the shimmers catch light without glitter.',
@@ -107,11 +107,11 @@ export const products: Product[] = [
     howTo: 'Bronze where the sun would land, blush high on the cheek, highlight last.',
   },
   {
-    id: 'ambre-soleil-parfum', name: 'Ambre Soleil Eau de Parfum', category: 'Fragrance', kind: 'Eau de parfum', price: 128, rating: 4.8, reviews: 512,
+    id: 'ambre-soleil-parfum', name: 'Sandalwood Perfume', category: 'Fragrance', kind: 'Perfume', price: 128, rating: 4.8, reviews: 512,
     badge: 'New', img: 'p-parfum', img2: 't-liquid', size: '50 ml', bestseller: true,
-    short: 'Warm amber, pink pepper and sun-dried rose.',
+    short: 'Creamy sandalwood, pink pepper and sun-dried rose.',
     description: 'A skin-close scent that opens bright and settles into something golden. Made to be noticed only by the people you let near.',
-    notes: ['Top: pink pepper, bergamot', 'Heart: rose absolute, orris', 'Base: amber, sandalwood'],
+    notes: ['Top: pink pepper, bergamot', 'Heart: rose absolute, orris', 'Base: Mysore sandalwood, amber'],
     howTo: 'Mist once over pulse points. Do not rub; let it settle.',
   },
   {
@@ -210,7 +210,7 @@ export const products: Product[] = [
     id: 'glass-shine-lip-gloss', name: 'Glass Shine Lip Gloss', category: 'Makeup', kind: 'Lip gloss', price: 26, rating: 4.7, reviews: 1452,
     badge: 'New', img: 'n-gloss', img2: 'p-lip-trio', size: '6 ml',
     short: 'A high-shine, non-sticky gloss with a fine golden shimmer.',
-    description: 'A cushiony gloss that catches the light like glass. Wear it alone or over Satin Bloom Lipstick for extra dimension.',
+    description: 'A cushiony gloss that catches the light like glass. Wear it alone or over Matte Lipstick for extra dimension.',
     notes: ['Jojoba oil', 'Vitamin E', 'Fine gold pearl'],
     howTo: 'Glide on from the centre of the lips outward. Reapply as you like.',
     shades: [
@@ -293,7 +293,7 @@ export const rituals = [
     steps: [
       { t: 'Warmth', how: 'Sweep the bronzer from the Lumière Glow Kit across the temples and under the cheekbones.' },
       { t: 'Flush', how: 'Tap blush onto the apples of the cheeks and blend upward towards the bronzer.' },
-      { t: 'Satin Bloom Lipstick', how: 'Dab it on with a fingertip for a soft stain that looks like your lips, only better.' },
+      { t: 'Matte Lipstick', how: 'Dab it on with a fingertip for a soft stain that looks like your lips, only better.' },
     ],
   },
   {
@@ -301,7 +301,7 @@ export const rituals = [
     steps: [
       { t: 'Golden Hour Body Oil', how: 'Smooth it over skin that is still wet from the shower. The water helps it spread and sink in.' },
       { t: 'Pat, never rub', how: 'Press the towel gently, so the oil stays behind as a soft, golden sheen.' },
-      { t: 'Ambre Soleil', how: 'One mist at the pulse points. Warm, quiet, and close to the skin all day.' },
+      { t: 'Sandalwood Perfume', how: 'One mist at the pulse points. Warm, quiet, and close to the skin all day.' },
     ],
   },
 ]
@@ -332,10 +332,10 @@ export const artists = [
 export const testimonials = [
   { name: 'Aishwarya R.', where: 'Chennai', product: 'Cloud Peptide Cream', text: 'I have tried every cream at every price. This is the first one I have finished and reordered. It disappears into my skin and I just look rested.' },
   { name: 'Priya S.', where: 'Bengaluru', product: 'Rose Dew Serum', text: 'Three weeks in and my partner asked if I had changed my foundation. I was not wearing any.' },
-  { name: 'Divya K.', where: 'Mumbai', product: 'Satin Bloom Lipstick', text: 'Rosewood is the perfect my-lips-but-better shade. The case feels like jewellery.' },
+  { name: 'Divya K.', where: 'Mumbai', product: 'Matte Lipstick', text: 'Rosewood is the perfect my-lips-but-better shade. The case feels like jewellery.' },
   { name: 'Lakshmi V.', where: 'Coimbatore', product: 'The Ritual Set', text: 'Bought it as a gift, kept it for myself. The ritual card makes it feel like a ten-minute spa visit.' },
   { name: 'Nandini M.', where: 'Hyderabad', product: 'Midnight Renewal Oil', text: 'My skin is sensitive to almost everything. This oil is the only thing I trust in winter.' },
-  { name: 'Zara A.', where: 'New Delhi', product: 'Ambre Soleil', text: 'Warm, soft, never loud. I get asked what I am wearing at least once a week.' },
+  { name: 'Zara A.', where: 'New Delhi', product: 'Sandalwood Perfume', text: 'Warm, soft, never loud. I get asked what I am wearing at least once a week.' },
   { name: 'Sneha P.', where: 'Pune', product: 'Velvet Petal Balm', text: 'Takes off waterproof mascara without any rubbing. The texture is unreal.' },
   { name: 'Tanvi J.', where: 'Jaipur', product: 'Lumière Glow Kit', text: 'Five minutes and I look like I had my makeup done. The brushes alone are worth it.' },
   { name: 'Anjali T.', where: 'Kochi', product: 'Glass Skin Essence', text: 'Light as water, but my skin stays hydrated all day in the office air-con.' },
