@@ -1790,5 +1790,5 @@ body, p, li, blockquote, .manifesto-text { font-weight: 400 !important; }
 .legal-nav a { color: var(--t-head, #7c2f45); text-decoration: none; font-weight: 500; }
 
 /* ───────── Ritual image: "Ritual 01" label, smaller ───────── */
-.rstory-num { font-size: clamp(26px, 2.2vw, 36px) !important; font-weight: 400; letter-spacing: -0.01em; text-shadow: 0 2px 18px rgba(40, 10, 20, 0.35); }
-@media (max-width: 720px) { .rstory-num { font-size: 24px !important; } }
+.rstory-num { font-size: clamp(20px, 1.7vw, 28px) !important; font-weight: 400; letter-spacing: -0.01em; text-shadow: 0 2px 18px rgba(40, 10, 20, 0.35); }
+@media (max-width: 720px) { .rstory-num { font-size: 20px !important; } }
