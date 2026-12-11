@@ -107,7 +107,7 @@ export const products: Product[] = [
     howTo: 'Bronze where the sun would land, blush high on the cheek, highlight last.',
   },
   {
-    id: 'ambre-soleil-parfum', name: 'Sandalwood Perfume', category: 'Fragrance', kind: 'Perfume', price: 128, rating: 4.8, reviews: 512,
+    id: 'ambre-soleil-parfum', name: 'Nuit Lumè Perfume', category: 'Fragrance', kind: 'Perfume', price: 128, rating: 4.8, reviews: 512,
     badge: 'New', img: 'p-parfum', img2: 't-liquid', size: '50 ml', bestseller: true,
     short: 'Creamy sandalwood, pink pepper and sun-dried rose.',
     description: 'A skin-close scent that opens bright and settles into something golden. Made to be noticed only by the people you let near.',
@@ -301,7 +301,7 @@ export const rituals = [
     steps: [
       { t: 'Golden Hour Body Oil', how: 'Smooth it over skin that is still wet from the shower. The water helps it spread and sink in.' },
       { t: 'Pat, never rub', how: 'Press the towel gently, so the oil stays behind as a soft, golden sheen.' },
-      { t: 'Sandalwood Perfume', how: 'One mist at the pulse points. Warm, quiet, and close to the skin all day.' },
+      { t: 'Nuit Lumè Perfume', how: 'One mist at the pulse points. Warm, quiet, and close to the skin all day.' },
     ],
   },
 ]
@@ -335,7 +335,7 @@ export const testimonials = [
   { name: 'Divya K.', where: 'Mumbai', product: 'Matte Lipstick', text: 'Rosewood is the perfect my-lips-but-better shade. The case feels like jewellery.' },
   { name: 'Lakshmi V.', where: 'Coimbatore', product: 'The Ritual Set', text: 'Bought it as a gift, kept it for myself. The ritual card makes it feel like a ten-minute spa visit.' },
   { name: 'Nandini M.', where: 'Hyderabad', product: 'Midnight Renewal Oil', text: 'My skin is sensitive to almost everything. This oil is the only thing I trust in winter.' },
-  { name: 'Zara A.', where: 'New Delhi', product: 'Sandalwood Perfume', text: 'Warm, soft, never loud. I get asked what I am wearing at least once a week.' },
+  { name: 'Zara A.', where: 'New Delhi', product: 'Nuit Lumè Perfume', text: 'Warm, soft, never loud. I get asked what I am wearing at least once a week.' },
   { name: 'Sneha P.', where: 'Pune', product: 'Velvet Petal Balm', text: 'Takes off waterproof mascara without any rubbing. The texture is unreal.' },
   { name: 'Tanvi J.', where: 'Jaipur', product: 'Lumière Glow Kit', text: 'Five minutes and I look like I had my makeup done. The brushes alone are worth it.' },
   { name: 'Anjali T.', where: 'Kochi', product: 'Glass Skin Essence', text: 'Light as water, but my skin stays hydrated all day in the office air-con.' },
