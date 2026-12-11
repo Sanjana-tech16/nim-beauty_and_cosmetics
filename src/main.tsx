@@ -12,6 +12,7 @@ import { scroller, StoreProvider } from './store'
 import { Footer, Navbar, Preloader, QuickView, RouteCurtain, SearchPanel } from './shell'
 import Home from './pages/Home'
 import { ProductPage, Shop } from './pages/Store'
+import { Legal } from './pages/Legal'
 
 function App() {
   const [ready, setReady] = useState(false)
@@ -40,6 +41,7 @@ function App() {
           <Route path="/" element={<Home ready={ready} />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/product/:id" element={<ProductPage />} />
+          <Route path="/legal/:doc" element={<Legal />} />
           <Route path="*" element={<Home ready={ready} />} />
         </Routes>
       </AnimatePresence>

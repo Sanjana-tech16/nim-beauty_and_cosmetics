@@ -1774,3 +1774,17 @@ body, p, li, blockquote, .manifesto-text { font-weight: 400 !important; }
 
 /* ───────── Footer credit ───────── */
 .foot-credit { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(246, 231, 226, 0.12); text-align: center; font-size: 12px !important; letter-spacing: 0.14em !important; text-transform: uppercase; color: rgba(246, 231, 226, 0.5); }
+
+/* ───────── Footer legal links + legal pages ───────── */
+.foot-legal { flex: 1; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; }
+.foot-legal a { color: rgba(246, 231, 226, 0.7); text-decoration: none; transition: color .3s; }
+.foot-legal a:hover { color: #f6e7e2; }
+@media (max-width: 720px) { .foot-legal { flex-basis: 100%; order: 3; justify-content: flex-start; } }
+.legal { max-width: 820px; padding-top: 40px; padding-bottom: 110px; }
+.legal-block { padding: 30px 0; border-bottom: 1px solid rgba(124, 47, 69, 0.12); }
+.legal-block h2 { font-size: clamp(22px, 2vw, 28px); font-weight: 500; color: var(--t-head, #7c2f45); margin: 0 0 14px; }
+.legal-block p { color: var(--t-text, #6b3a48); line-height: 1.75; margin: 0 0 12px; }
+.legal-meta { margin: 34px 0 18px; color: var(--t-soft, #8a5a66); font-size: 15px; }
+.legal-meta a { color: var(--t-head, #7c2f45); }
+.legal-nav { display: flex; gap: 26px; flex-wrap: wrap; margin-bottom: 34px; }
+.legal-nav a { color: var(--t-head, #7c2f45); text-decoration: none; font-weight: 500; }
