@@ -1789,6 +1789,6 @@ body, p, li, blockquote, .manifesto-text { font-weight: 400 !important; }
 .legal-nav { display: flex; gap: 26px; flex-wrap: wrap; margin-bottom: 34px; }
 .legal-nav a { color: var(--t-head, #7c2f45); text-decoration: none; font-weight: 500; }
 
-/* ───────── Ritual image: "Step 01" label, smaller ───────── */
+/* ───────── Ritual image: "Ritual 01" label, smaller ───────── */
 .rstory-num { font-size: clamp(34px, 3vw, 48px) !important; font-weight: 400; letter-spacing: -0.01em; text-shadow: 0 2px 18px rgba(40, 10, 20, 0.35); }
 @media (max-width: 720px) { .rstory-num { font-size: 30px !important; } }
