@@ -1771,3 +1771,6 @@ body, p, li, blockquote, .manifesto-text { font-weight: 400 !important; }
 .atelier-list li > span { font-weight: 600; }
 /* headings: the accent words are as bold as the rest, only their colour differs */
 .split-word.em .split-char, .split-slide.em, .display em, .display-sm em, .display-xl em, h2 em, .cine-head em, .cine-title em { font-weight: 500 !important; font-style: normal !important; }
+
+/* ───────── Footer credit ───────── */
+.foot-credit { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(246, 231, 226, 0.12); text-align: center; font-size: 12px !important; letter-spacing: 0.14em !important; text-transform: uppercase; color: rgba(246, 231, 226, 0.5); }

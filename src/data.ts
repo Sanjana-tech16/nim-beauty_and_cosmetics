@@ -1,9 +1,9 @@
 // All copy, prices, names, reviews and figures below are placeholder content for the demo.
 export const BRAND = 'LUMÈ'
 export const CONTACT = {
-  email: 'sanjanasan1606@gmail.com',
-  phone: '+91 99442 90218',
-  phoneHref: 'tel:+919944290218',
+  email: 'support@nexinfinitymeta.ai',
+  phone: '+91 96004 59889',
+  phoneHref: 'tel:+919600459889',
 }
 export const img = (name: string) => `${import.meta.env.BASE_URL}img/${name}.webp`
 

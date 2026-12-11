@@ -260,6 +260,7 @@ export function Footer() {
         <span className="foot-note">A display website: products are shown for inspiration only and are not for sale.</span>
         <button className="foot-top-btn" onClick={toTop}>Back to top <i aria-hidden>↑</i></button>
       </div>
+      <p className="wrap foot-credit">Built by Nexinfinity Meta</p>
     </footer>
   )
 }
