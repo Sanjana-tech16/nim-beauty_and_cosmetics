@@ -11,7 +11,7 @@ import { RealPetals } from '../effects'
    One continuous film in two takes (the rose → the jar's rose-gold lid lifts → the cream swirl →
    a droplet on the water → petals return → the signature jar), cut into frames and drawn on a
    canvas. Scroll progress picks the frame, so it plays forward as you scroll down and rewinds as
-   you scroll up. When the film ends it dissolves into the still backdrop for the closing copy. */
+   you scroll up. The opening and closing shots are drawn from an HD (4K-upscaled) still of the backdrop. */
 
 const FRAMES = 352 // 16 frames a second over the 22-second film
 const FILM_END = 0.9 // the film's last frame is the backdrop itself; the rest of the scroll holds it
@@ -94,9 +94,15 @@ function Film({ p, wide }: { p: MotionValue<number>; wide: boolean }) {
       const i = order[next++], im = new Image()
       im.decoding = 'async'
       im.src = `${dir}f${String(i + 1).padStart(3, '0')}.webp`
-      im.onload = () => { frames[i] = im; if (alive) { draw(true); pump() } }
+      // the first and last frames are the HD still; never let a video frame replace it
+      im.onload = () => { if (!((i === 0 || i === FRAMES - 1) && frames[i] === still)) frames[i] = im; if (alive) { draw(true); pump() } }
       im.onerror = () => pump()
     }
+    // the opening and closing shots are the same picture: draw them from the sharp HD still
+    const still = new Image()
+    still.decoding = 'async'
+    still.src = `${dir}still.webp`
+    still.onload = () => { frames[0] = still; frames[FRAMES - 1] = still; if (alive) draw(true) }
     for (let k = 0; k < 6; k++) pump()
 
     const loop = () => { draw(); raf = requestAnimationFrame(loop) }
@@ -114,22 +120,17 @@ export function Hero({ ready }: { ready: boolean }) {
   const [wide, setWide] = useState(() => matchMedia('(min-width: 861px)').matches)
   useEffect(() => { const m = matchMedia('(min-width: 861px)'); const f = () => setWide(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f) }, [])
 
-  /* a slow push-in over the whole film, and the soft veil behind the copy deepens for the finale */
-  const filmScale = useTransform(p, [0, 0.64, FILM_END, 1], [1.05, 1, 1, 1])
+  /* the soft veil behind the copy deepens for the finale */
   const veil = useTransform(p, [0, 0.8, 0.92], [0.85, 0.85, 1])
-  /* the film lands exactly on the backdrop picture; the full-quality still takes over invisibly */
-  const backO = useTransform(p, [FILM_END - 0.01, FILM_END], [0, 1])
 
   return (
     <section className="cine" id="top" ref={ref} aria-label="LUMÈ — The Art of Bloom">
       <h1 className="sr-only">LUMÈ — Let your beauty unfold</h1>
       <motion.div className="cine-sticky" initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : {}} transition={{ duration: 1.6, ease: EASE }}>
         <div className="cine-bg" aria-hidden />
-        <motion.div className="cine-film-wrap" style={{ scale: filmScale }}>
+        <div className="cine-film-wrap">
           <Film p={p} wide={wide} />
-          {/* same box and crop as the film, so the swap to the full-quality still is invisible */}
-          {wide && <motion.div className="cine-backdrop" style={{ opacity: backO }} aria-hidden />}
-        </motion.div>
+        </div>
         <motion.i className="cine-veil" style={{ opacity: veil }} aria-hidden />
 
         {/* chapter copy */}
