@@ -28,7 +28,7 @@ export function Rituals() {
               </motion.figure>
             </AnimatePresence>
             <AnimatePresence mode="wait">
-              <motion.span key={r.n} className="rstory-num" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -40, opacity: 0 }} transition={{ duration: 0.7, ease: EASE }}>{r.n}</motion.span>
+              <motion.span key={r.n} className="rstory-num" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -40, opacity: 0 }} transition={{ duration: 0.7, ease: EASE }}>Step {r.n}</motion.span>
             </AnimatePresence>
             <span className="rstory-time glass pill">{r.time}</span>
           </div>
